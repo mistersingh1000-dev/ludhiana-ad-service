@@ -1,124 +1,54 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LAS Media Agency — Live Meta Ads Portfolio Results</title>
-  <style>
-    :root { --bg: #0b1120; --card: #111827; --border: #1f2937; --text: #f9fafb; --muted: #9ca3af; --accent: #3b82f6; --green: #10b981; }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 24px; }
-    .wrap { max-width: 1280px; margin: 0 auto; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px; }
-    h1 { margin: 0; font-size: 1.5rem; }
-    .badge { background: rgba(16,185,129,.15); color: var(--green); border: 1px solid rgba(16,185,129,.35); padding: 6px 12px; border-radius: 999px; font-size: .85rem; }
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 24px; }
-    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
-    .kpi .lbl { color: var(--muted); font-size: .82rem; margin-bottom: 6px; }
-    .kpi .val { font-size: 1.5rem; font-weight: 700; }
-    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 20px; overflow-x: auto; }
-    .panel h2 { margin: 0 0 14px; font-size: 1.1rem; }
-    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-    input, select { background: #0f172a; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; }
-    table { width: 100%; border-collapse: collapse; font-size: .88rem; }
-    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
-    th { color: var(--muted); font-weight: 600; background: #0f172a; }
-    .empty { color: var(--muted); padding: 24px 0; text-align: center; }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAS Media Agency | Verified Meta Ads Performance</title>
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#111d2e;--line:#24364d;--text:#f4f7fb;--muted:#a9b7c9;--blue:#60a5fa;--green:#34d399;--amber:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#07101d,#0e1b2d);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding:28px}
+main{max-width:1180px;margin:auto}header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin:8px 0 28px}
+h1{font-size:clamp(24px,4vw,36px);line-height:1.15;margin:0 0 8px}.sub{color:var(--muted);margin:0}
+.status{border:1px solid #16634e;background:#0c2b26;color:#8ef0c8;padding:7px 12px;border-radius:99px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:22px 0}
+.card,.panel{background:rgba(17,29,46,.94);border:1px solid var(--line);border-radius:16px;padding:20px}
+.label{color:var(--muted);font-size:13px}.value{font-size:clamp(24px,3vw,32px);font-weight:750;letter-spacing:-.5px;margin-top:6px}.note{font-size:12px;color:var(--muted);margin-top:6px}
+.panel{margin:16px 0}.panel h2{font-size:18px;margin:0 0 12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.metric{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.metric:last-child{border:0}
+.warn{border-color:#765a1c;background:#2a2110}.warn h2{color:var(--amber)}
+footer{color:var(--muted);font-size:12px;margin:24px 0}
+@media(max-width:600px){body{padding:16px}.card,.panel{padding:16px}}
+</style>
 </head>
-<body>
-  <div class="wrap">
-    <header>
-      <div>
-        <h1>LAS Media Agency — Live Meta Ads Results</h1>
-        <small id="syncTime" style="color:var(--muted)">Loading live data...</small>
-      </div>
-      <span class="badge">Auto-Synced Daily</span>
-    </header>
-
-    <section class="kpis" id="kpiGrid"></section>
-
-    <section class="panel">
-      <h2>Client Portfolio Summary</h2>
-      <div id="summaryTableWrap"><div class="empty">Loading portfolios...</div></div>
-    </section>
-
-    <section class="panel">
-      <h2>All Campaigns &amp; Ads</h2>
-      <div class="controls">
-        <input type="text" id="searchInput" placeholder="Search campaign, portfolio, or ad..." />
-        <select id="portfolioFilter"><option value="">All Portfolios</option></select>
-      </div>
-      <div id="rawTableWrap"><div class="empty">Loading ad rows...</div></div>
-    </section>
-  </div>
-
-  <script>
-    let allAds = [];
-    const num = (v) => {
-      const n = parseFloat(String(v ?? "0").replace(/[^\d.-]/g, ""));
-      return isNaN(n) ? 0 : n;
-    };
-    const fmt = (n) => Number(n || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
-
-    function renderTable(containerId, rows) {
-      const el = document.getElementById(containerId);
-      if (!rows.length) {
-        el.innerHTML = '<div class="empty">No data synced yet. Run your sync script to populate results.</div>';
-        return;
-      }
-      const cols = Object.keys(rows[0]);
-      el.innerHTML = `<table><thead><tr>${cols.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${cols.map(c => `<td>${r[c] ?? ""}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
-    }
-
-    function applyFilters() {
-      const q = document.getElementById("searchInput").value.toLowerCase();
-      const pf = document.getElementById("portfolioFilter").value;
-      const filtered = allAds.filter((r) => {
-        if (pf && String(r.Portfolio_Name || r.Portfolio_ID) !== pf) return false;
-        if (q && !JSON.stringify(r).toLowerCase().includes(q)) return false;
-        return true;
-      });
-      renderTable("rawTableWrap", filtered);
-    }
-
-    async function loadData() {
-      try {
-        const res = await fetch("/api/meta-ads/sync");
-        const data = await res.json();
-        const summary = data.portfolios_summary || [];
-        allAds = data.ads_data || [];
-
-        document.getElementById("syncTime").textContent = data.synced_at ? `Last Updated: ${new Date(data.synced_at).toLocaleString()}` : "Waiting for first sync";
-
-        const totSpend = allAds.reduce((a, r) => a + num(r.Amount_Spent), 0);
-        const totImp = allAds.reduce((a, r) => a + num(r.Impressions), 0);
-        const totViews = allAds.reduce((a, r) => a + num(r.Views), 0);
-        const totLeads = allAds.reduce((a, r) => a + num(r.Leads), 0);
-        const avgCpl = totLeads > 0 ? totSpend / totLeads : 0;
-
-        document.getElementById("kpiGrid").innerHTML = [
-          ["Total Ad Spend", "₹" + fmt(totSpend)],
-          ["Total Impressions", fmt(totImp)],
-          ["Total Views", fmt(totViews)],
-          ["Total Leads", fmt(totLeads)],
-          ["Avg Cost / Lead", "₹" + fmt(avgCpl)],
-        ].map(([l, v]) => `<div class="kpi"><div class="lbl">${l}</div><div class="val">${v}</div></div>`).join("");
-
-        renderTable("summaryTableWrap", summary);
-
-        const sel = document.getElementById("portfolioFilter");
-        const names = [...new Set(allAds.map(r => String(r.Portfolio_Name || r.Portfolio_ID || "")).filter(Boolean))];
-        sel.innerHTML = '<option value="">All Portfolios</option>' + names.map(n => `<option value="${n}">${n}</option>`).join("");
-        renderTable("rawTableWrap", allAds);
-      } catch (e) {
-        document.getElementById("syncTime").textContent = "Error loading data";
-      }
-    }
-
-    document.getElementById("searchInput").addEventListener("input", applyFilters);
-    document.getElementById("portfolioFilter").addEventListener("change", applyFilters);
-    loadData();
-  </script>
-</body>
-</html>
+<body><main>
+<header><div><h1>LAS Media Agency<br>Meta Ads Performance</h1><p class="sub">Verified historical campaign-export snapshot • Currency: INR</p></div><span class="status">Verified export data only</span></header>
+<section class="grid">
+<div class="card"><div class="label">Total campaign spend</div><div class="value">₹1,33,741.70</div><div class="note">Sum of available exported campaign rows</div></div>
+<div class="card"><div class="label">Impressions</div><div class="value">46,16,042</div><div class="note">Campaign-level impressions summed</div></div>
+<div class="card"><div class="label">Lead results</div><div class="value">156</div><div class="note">Only rows explicitly reporting lead results</div></div>
+<div class="card"><div class="label">Messaging conversations</div><div class="value">3,072</div><div class="note">Only rows explicitly reporting messaging conversations</div></div>
+<div class="card"><div class="label">Exported Ad Accounts</div><div class="value">29</div><div class="note">Unique account IDs represented in current master export</div></div>
+<div class="card"><div class="label">Campaign records</div><div class="value">144</div><div class="note">After exact duplicate-row removal</div></div>
+</section>
+<section class="two">
+<div class="panel"><h2>Cost efficiency</h2>
+<div class="metric"><span>Weighted cost per lead</span><strong>₹40.79</strong></div>
+<div class="metric"><span>Weighted cost per messaging conversation</span><strong>₹27.30</strong></div>
+<p class="note">Calculated only from campaign rows whose result type explicitly reports leads or messaging conversations. Not a blended account-wide CPL.</p></div>
+<div class="panel"><h2>Reporting coverage</h2>
+<div class="metric"><span>Earliest reporting date in exports</span><strong>24 Sep 2023</strong></div>
+<div class="metric"><span>Latest reporting date in exports</span><strong>25 Nov 2026</strong></div>
+<div class="metric"><span>Currency</span><strong>INR</strong></div>
+<p class="note">This is the date span across available exports, not proof that every account has continuous coverage throughout the period.</p></div>
+</section>
+<section class="panel warn"><h2>Data coverage &amp; publication notes</h2>
+<ul>
+<li>These figures represent the 144 campaign rows currently present in the verified master export, across 29 unique Ad Account IDs. They are not a complete live scan of every Business Portfolio.</li>
+<li>Portfolio names and account labels are not independently verified customer identities. Client-wise attribution is therefore withheld until mappings are confirmed.</li>
+<li>Campaign budgets were not present in the verified export used for this snapshot, so budget and budget-utilization figures are not displayed.</li>
+<li>Reach is not added across campaigns because campaign-level reach is non-additive and would overstate unique people reached.</li>
+<li>Meta billing transactions, card charges, receipts and prepaid balance are separate from campaign Amount Spent and are not included here.</li>
+<li>Newly discovered portfolio entries from the latest screenshots have not yet had their individual Ad Account IDs and campaign exports reconciled.</li>
+</ul></section>
+<footer>Last verified from the consolidated master workbook: 29 Nov 2026. This page updates only when a new verified export is reviewed and published. No unsupported zero values or estimated customer mappings are shown.</footer>
+</main></body></html>

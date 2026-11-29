@@ -284,6 +284,137 @@ footer{background:#061225}
 <link rel="stylesheet" href="/assets/public-results.css" />
 <link rel="stylesheet" href="/assets/results-dashboard.css?v=20261024">
 <style>.results-nav-link{margin-left:auto;margin-right:18px;color:#ffcf95;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}#results{scroll-margin-top:62px}@media(max-width:560px){.bar .wrap{gap:8px}.brand{font-size:14px}.results-nav-link{font-size:11px;margin-right:3px}.bar .cta-sm{padding:8px}}</style>
+
+<style id="las-focused-premium-refresh">
+/* Focused visual refresh: only the requested homepage sections */
+#pain-section,#core-meta-section,#digital-services-section,#meta-management-section,#pricing,#client-reviews,#service-cities{
+  position:relative;isolation:isolate;overflow:hidden;
+}
+#pain-section,#digital-services-section,#client-reviews{
+  background:
+    radial-gradient(ellipse at 8% 12%,rgba(56,132,255,.14),transparent 36%),
+    radial-gradient(ellipse at 92% 88%,rgba(125,91,255,.12),transparent 34%),
+    linear-gradient(135deg,#f2f6ff 0%,#e9effa 48%,#f7f9ff 100%);
+}
+#core-meta-section,#meta-management-section,#pricing{
+  background:
+    radial-gradient(ellipse at 90% 8%,rgba(54,115,255,.23),transparent 34%),
+    radial-gradient(ellipse at 8% 95%,rgba(123,91,255,.20),transparent 38%),
+    linear-gradient(135deg,#07162d 0%,#102b50 52%,#18285a 100%);
+  color:#f8fbff;
+}
+#pain-section:before,#core-meta-section:before,#digital-services-section:before,
+#meta-management-section:before,#pricing:before,#client-reviews:before,#service-cities:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.34;
+  background-image:radial-gradient(rgba(120,155,210,.28) .7px,transparent .7px);
+  background-size:22px 22px;mask-image:linear-gradient(120deg,#000,transparent 78%);
+}
+#pain-section .eyebrow,#digital-services-section .eyebrow,#client-reviews .eyebrow{
+  color:#4169d8;background:none;-webkit-text-fill-color:initial;letter-spacing:.16em;
+}
+#core-meta-section .eyebrow,#meta-management-section .eyebrow,#pricing .eyebrow{
+  color:#9ec4ff;background:none;-webkit-text-fill-color:initial;
+}
+#core-meta-section h2,#meta-management-section h2,#pricing h2{color:#fff;max-width:24ch}
+#core-meta-section .lead,#meta-management-section .lead{color:#c7d6ee}
+#pain-section h2,#digital-services-section h2,#client-reviews h2,#service-cities h2{color:#102344}
+#pain-section .lead,#digital-services-section .lead,#client-reviews .lead{color:#53647e}
+#pain-section .pain .item{
+  position:relative;overflow:hidden;min-height:150px;padding:25px 24px;
+  background:linear-gradient(145deg,#fff 0%,#f5f8ff 100%);
+  border:1px solid #d8e2f4;border-radius:20px;
+  box-shadow:0 14px 34px rgba(21,48,91,.08);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+#pain-section .pain .item:before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(180deg,#347cff,#8a63ff);
+}
+#pain-section .pain .item:hover{transform:translateY(-6px);border-color:#9bb9f0;box-shadow:0 22px 42px rgba(21,48,91,.14)}
+#pain-section .pain .item .q{font-size:17px;color:#102344}
+#pain-section .pain .item p{color:#62718a;line-height:1.7}
+#core-meta-section .card,#meta-management-section .check{
+  background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.055));
+  border:1px solid rgba(190,215,255,.22);border-radius:20px;
+  box-shadow:0 18px 44px rgba(0,0,0,.18);backdrop-filter:blur(12px);
+  transition:transform .25s ease,border-color .25s ease,background .25s ease;
+}
+#core-meta-section .card:hover,#meta-management-section .check:hover{
+  transform:translateY(-6px);border-color:rgba(145,190,255,.65);
+  background:linear-gradient(145deg,rgba(76,132,226,.22),rgba(255,255,255,.08));
+}
+#core-meta-section .card h3,#meta-management-section .check h3{color:#fff}
+#core-meta-section .card p,#meta-management-section .check p{color:#c6d5ec;line-height:1.7}
+#core-meta-section .card .ic{background:linear-gradient(135deg,#2e75ee,#8660f7);color:#fff;box-shadow:0 9px 24px rgba(62,111,240,.3)}
+#core-meta-section .card .ic svg{color:#fff}
+#meta-management-section .check .tick{background:linear-gradient(135deg,#2d78ef,#765cf1);color:#fff}
+#digital-services-section .card{
+  position:relative;overflow:hidden;min-height:190px;padding:27px;
+  background:linear-gradient(145deg,#fff 0%,#f2f6ff 100%);
+  border:1px solid #d8e2f2;border-radius:20px;
+  box-shadow:0 14px 35px rgba(24,48,88,.08);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+#digital-services-section .card:after{
+  content:"";position:absolute;width:130px;height:130px;right:-55px;top:-65px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(50,122,255,.14),rgba(137,93,255,.08));
+}
+#digital-services-section .card:hover{transform:translateY(-6px);border-color:#a9c2ef;box-shadow:0 22px 45px rgba(24,48,88,.14)}
+#digital-services-section .card h3{position:relative;z-index:1;color:#12264a;font-size:19px}
+#digital-services-section .card p{position:relative;z-index:1;color:#61708a;line-height:1.72}
+#digital-services-section>.wrap>.lead:last-child{padding:14px 18px;border-left:3px solid #527de3;background:rgba(255,255,255,.65);border-radius:0 12px 12px 0}
+#meta-management-section .check{min-height:112px;padding:20px}
+#pricing .plans{align-items:stretch;gap:20px}
+#pricing .plan{
+  position:relative;overflow:hidden;padding:29px 25px 25px;
+  background:linear-gradient(160deg,#fff 0%,#f1f5ff 100%);
+  border:1px solid rgba(190,210,245,.7);border-radius:22px;
+  box-shadow:0 20px 48px rgba(0,0,0,.2);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+#pricing .plan:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#347cff,#8661ff,#29c7c0)}
+#pricing .plan:hover{transform:translateY(-7px);box-shadow:0 28px 55px rgba(0,0,0,.28)}
+#pricing .plan.pop{border:2px solid #8bb8ff;box-shadow:0 22px 55px rgba(67,121,238,.24)}
+#pricing .plan.pop:before{height:7px}
+#pricing .plan .pname{color:#142b50}
+#pricing .plan .amt{color:#174caa}
+#pricing .plan .bud{color:#596b89;line-height:1.6}
+#pricing .plan li{color:#33435f;line-height:1.5}
+#pricing .plan .pick{background:linear-gradient(100deg,#236be6,#7959ef);border-radius:12px;box-shadow:0 9px 22px rgba(61,105,225,.22)}
+#pricing .plan.pop .pick{background:linear-gradient(100deg,#12a96a,#20c987)}
+#pricing .plan .badge{background:linear-gradient(100deg,#ffcb56,#ff9e3d);color:#182846}
+#client-reviews .testimonial-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:20px}
+#client-reviews .quote-card{
+  position:relative;overflow:hidden;height:100%;margin:0;padding:26px;
+  background:linear-gradient(150deg,#fff 0%,#f2f6ff 100%);
+  border:1px solid #d7e2f4;border-radius:20px;
+  box-shadow:0 16px 38px rgba(22,48,88,.09);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+#client-reviews .quote-card:before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,#367df2,#8960f5)}
+#client-reviews .quote-card:hover{transform:translateY(-5px);border-color:#a9c2ef;box-shadow:0 24px 48px rgba(22,48,88,.15)}
+#client-reviews .quote-card .qmark{color:#c2d4f5;font-size:48px}
+#client-reviews .quote-card .qstars{color:#f0a51b;letter-spacing:2px}
+#client-reviews .quote-card p.qtext{color:#263954;font-style:normal;line-height:1.75;font-size:15px}
+#client-reviews .quote-card .qby{color:#245fc2;font-size:14px}
+#client-reviews .quote-card .qtag{color:#71809a;line-height:1.6}
+#service-cities{padding:78px 0;background:linear-gradient(125deg,#08182e 0%,#12345b 55%,#27245b 100%);color:#fff}
+#service-cities .region-eyebrow{color:#9ec4ff}
+#service-cities h2{color:#fff}
+#service-cities .region-intro{color:#c9d8ed;max-width:780px;line-height:1.8}
+@media(max-width:1000px){#client-reviews .testimonial-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+ #client-reviews .testimonial-grid{grid-template-columns:1fr}
+ #client-reviews .quote-card{padding:23px}
+ #pricing .plan{padding:26px 22px}
+ #pain-section .pain .item{min-height:0}
+ #service-cities{padding:54px 0}
+}
+@media(prefers-reduced-motion:reduce){
+ #pain-section .pain .item,#core-meta-section .card,#digital-services-section .card,#meta-management-section .check,#pricing .plan,#client-reviews .quote-card{transition:none}
+ #pain-section .pain .item:hover,#core-meta-section .card:hover,#digital-services-section .card:hover,#meta-management-section .check:hover,#pricing .plan:hover,#client-reviews .quote-card:hover{transform:none}
+}
+</style>
 </head>
 <body>
 
@@ -372,11 +503,11 @@ footer{background:#061225}
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="pain-section">
     <div class="wrap">
-      <div class="eyebrow">Yeh aapki dikkat hai?</div>
-      <h2>Dukaan achhi hai, par log aate hi nahi</h2>
-      <p class="lead">Many business owners face the same challenge. Your product is good and your effort is real — but new customers are not coming in.</p>
+      <div class="eyebrow">The Growth Challenge</div>
+      <h2>Your Store Deserves More Than Walk-In Traffic</h2>
+      <p class="lead">A great product deserves a steady flow of new customers. Reach people beyond your storefront with focused, measurable digital advertising.</p>
       <div class="pain">
         <div class="item"><div class="q">Sirf purane customers aate hain</div><p>Naye log dukaan tak pahunchte hi nahi.</p></div>
         <div class="item"><div class="q">Online kuch samajh nahi aata</div><p>Facebook/Instagram par ad kaise chale, pata nahi.</p></div>
@@ -392,10 +523,10 @@ footer{background:#061225}
 
   
 
-  <section class="section svc">
+  <section class="section svc" id="core-meta-section">
     <div class="wrap">
-      <div class="eyebrow">Our Core Service</div>
-      <h2>Facebook & Instagram advertising that helps businesses grow</h2>
+      <div class="eyebrow">Meta Advertising Solutions</div>
+      <h2>Turn Facebook & Instagram into Growth Channels</h2>
       <p class="lead">We plan, launch and manage Meta ad campaigns to help businesses reach the right audience, generate enquiries and grow across India.</p>
       <div class="svc-grid">
         <div class="card">
@@ -430,10 +561,10 @@ footer{background:#061225}
   </section>
 
 
-  <section class="section">
+  <section class="section" id="digital-services-section">
     <div class="wrap">
-      <div class="eyebrow">Our Digital Services</div>
-      <h2>Digital solutions and promotion for your business</h2>
+      <div class="eyebrow">Digital Products & Brand Promotion</div>
+      <h2>Digital Solutions to Build, Promote & Scale Your Business</h2>
       <p class="lead">From building your digital product to promoting your brand, LAS Media Agency offers tailored services for businesses across India. Development and creative projects are scoped and quoted according to your requirements.</p>
       <div class="svc-grid">
         <div class="card">
@@ -466,10 +597,10 @@ footer{background:#061225}
   </section>
 
   <!-- PLAN DETAILS -->
-  <section class="section svc">
+  <section class="section svc" id="meta-management-section">
     <div class="wrap">
-      <div class="eyebrow">Meta Ads Management</div>
-      <h2>Complete Facebook & Instagram campaign management</h2>
+      <div class="eyebrow">Campaign Strategy & Management</div>
+      <h2>End-to-End Facebook & Instagram Ads Management</h2>
       <p class="lead">Aapke selected package ke hisaab se creative, targeting, campaign setup, monitoring aur reporting professionally manage ki jaati hai.</p>
       <div class="checks">
         <div class="check"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span><div><h3>Live Meta campaign</h3><p>Selected package duration ke hisaab se Facebook & Instagram promotion.</p></div></div>
@@ -498,7 +629,7 @@ footer{background:#061225}
 .las-regions .region-card.future span.region-soon{font-weight:750;font-size:13px;color:#65718a;padding-top:16px}
 @media(max-width:800px){.las-regions .region-grid{grid-template-columns:1fr}.las-regions{padding:48px 0}.las-regions .region-card{min-height:0}}
 </style>
-<section class="las-regions" id="service-cities" aria-labelledby="las-regions-title"><div class="wrap"><div class="region-eyebrow">Pan-India Business Advertising</div><h2 id="las-regions-title">One agency. Businesses across India.</h2><p class="region-intro">From local shops and service providers to growing brands and manufacturers, we plan and manage Facebook and Instagram campaigns for businesses across India. Choose your target cities, states or audience — campaigns are tailored to your business goals and budget.</p></div></section>
+<section class="las-regions" id="service-cities" aria-labelledby="las-regions-title"><div class="wrap"><div class="region-eyebrow">Pan-India Business Advertising</div><h2 id="las-regions-title">One Growth Partner. Reach Across India.</h2><p class="region-intro">From local shops and service providers to growing brands and manufacturers, we plan and manage Facebook and Instagram campaigns for businesses across India. Choose your target cities, states or audience — campaigns are tailored to your business goals and budget.</p></div></section>
 <!-- END REGIONAL SERVICE LANDING PAGES -->
 
   <!-- REQUIREMENTS -->
@@ -519,7 +650,7 @@ footer{background:#061225}
   <section class="section price" id="pricing">
     <div class="wrap">
       <div class="eyebrow">Facebook &amp; Instagram Ad Packages</div>
-      <h2>Apne business ke liye sahi plan chuniye</h2>
+      <h2>Choose the Right Campaign Plan for Your Business</h2>
       <div class="plans">
         <div class="plan">
           <div class="pname">📌 Basic Ad Package</div>
@@ -586,11 +717,11 @@ footer{background:#061225}
     </div>
   </section>
 
-  <section class="section svc">
+  <section class="section svc" id="client-reviews">
     <div class="wrap">
-      <div class="eyebrow">Unki apni zubaani</div>
-      <h2>Client reviews</h2>
-      <p class="lead">Jaise-jaise clients feedback bhejte hain, yahan add hota rahega — sirf asli messages, jaise unhone bheje.</p>
+      <div class="eyebrow">Client Experiences</div>
+      <h2>Trusted by Businesses. Rated by Clients.</h2>
+      <p class="lead">Real feedback from businesses we have supported with campaign setup, advertising and digital services.</p>
       <div class="testimonial-grid">
         <div class="quote-card">
           <div class="qmark">&ldquo;</div>

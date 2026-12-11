@@ -24,6 +24,15 @@
           "value": "frame-ancestors 'none'"
         }
       ]
+    },
+    {
+      "source": "/(crm|panel|api)(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }

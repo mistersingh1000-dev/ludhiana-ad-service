@@ -1,0 +1,52 @@
+/* Design option A: the current look, polished.
+   Same colours and layout; cleaner spacing, softer cards, sharper type and buttons. */
+:root {
+  --line: #EFE2CB;
+  --shadow-sm: 0 1px 2px rgba(21, 27, 66, .05), 0 4px 14px -6px rgba(21, 27, 66, .10);
+  --shadow-md: 0 2px 4px rgba(21, 27, 66, .05), 0 18px 40px -18px rgba(21, 27, 66, .28);
+}
+body { letter-spacing: -0.003em; }
+.wrap { max-width: 1140px; }
+.section { padding: 84px 0; }
+.section h2 { letter-spacing: -0.02em; line-height: 1.12; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; }
+.eyebrow::before { content: ""; width: 18px; height: 2px; border-radius: 2px; background: currentColor; }
+.lead { font-size: 17.5px; line-height: 1.65; }
+
+/* header */
+.bar { background: rgba(21, 27, 66, .88); box-shadow: 0 6px 24px -14px rgba(0, 0, 0, .6); }
+.bar .wrap { height: 66px; }
+.cta-sm { padding: 10px 18px; box-shadow: 0 6px 16px -8px rgba(31, 168, 85, .8); }
+
+/* hero */
+.hero h1 { letter-spacing: -0.025em; }
+.hero .sub { line-height: 1.6; }
+.btn-wa { border-radius: 999px; padding: 17px 30px; }
+.btn-wa:hover { box-shadow: 0 16px 30px -10px rgba(31, 168, 85, .75); }
+
+/* cards */
+.card, .plan, .pain .item {
+  border-color: var(--line);
+  box-shadow: var(--shadow-sm);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.card:hover, .plan:hover, .pain .item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: #E5CFA8;
+}
+.card { border-radius: 18px; padding: 26px; }
+.plan { border-radius: 20px; }
+.svc { background: linear-gradient(180deg, var(--paper-2), #FCF1DF); }
+
+/* closing sections */
+.final { padding: 92px 0; }
+footer { padding: 36px 0; }
+
+@media (max-width: 720px) {
+  .section { padding: 60px 0; }
+  .card:hover, .plan:hover, .pain .item:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .plan, .pain .item { transition: none; }
+}

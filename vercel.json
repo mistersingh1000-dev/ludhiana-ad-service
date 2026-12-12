@@ -34,5 +34,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/premium-packages.html",
+      "destination": "/packages.html",
+      "permanent": false
+    },
+    {
+      "source": "/surat-gujarat-meta-ads-packages.html",
+      "destination": "/packages.html",
+      "permanent": false
+    }
   ]
 }

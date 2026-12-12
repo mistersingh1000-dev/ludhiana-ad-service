@@ -164,8 +164,8 @@ footer{background:#07060b;border-top:1px solid rgba(255,255,255,.06)}
 #pricing .plan .bud{background:var(--las-tint);border:1px solid var(--las-line);color:var(--las-muted)}
 #pricing .plan li{color:#34303f}
 #pricing .plan li svg{color:#16a34a}
-#pricing .plan .pick{background:var(--las-black);box-shadow:none}
-#pricing .plan .pick:hover{background:#26213a}
+#pricing .plan .pick{background:#1fae5b;box-shadow:0 10px 24px -10px rgba(31,174,91,.6)}
+#pricing .plan .pick:hover{background:#17924b}
 #pricing .plan.pop .pick{background:var(--las-grad);box-shadow:0 10px 26px rgba(219,39,119,.30)}
 #pricing .plan .badge{background:var(--las-orange);color:#fff;top:14px;left:auto;right:16px}
 #pricing .price-note{color:#a8a2b8}

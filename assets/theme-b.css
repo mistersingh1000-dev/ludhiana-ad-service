@@ -1,0 +1,91 @@
+/* Design option B: a new, clean look.
+   White and cool-grey surfaces, royal-blue brand colour, WhatsApp green kept for every
+   "message us" action, crisp cards and a bright hero. Content and layout are unchanged. */
+:root {
+  --ink: #0B1B3F;
+  --ink-2: #0F2454;
+  --paper: #FFFFFF;
+  --paper-2: #F4F7FC;
+  --amber: #2F6BFF;
+  --amber-deep: #1E4FD8;
+  --text: #0F1B33;
+  --muted: #5B6B86;
+  --line: #E3E9F3;
+  --shadow-sm: 0 1px 2px rgba(15, 27, 51, .05), 0 6px 18px -10px rgba(15, 27, 51, .16);
+  --shadow-md: 0 2px 6px rgba(15, 27, 51, .06), 0 24px 48px -24px rgba(30, 79, 216, .35);
+}
+body { background: var(--paper); letter-spacing: -0.005em; }
+h1, h2, h3 { letter-spacing: -0.025em; }
+.wrap { max-width: 1160px; }
+.section { padding: 88px 0; }
+.section h2 { color: var(--ink); line-height: 1.1; }
+.eyebrow {
+  display: inline-block;
+  color: var(--amber-deep);
+  background: #EAF0FF;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  letter-spacing: .12em;
+}
+.lead { color: var(--muted); font-size: 17.5px; line-height: 1.65; }
+
+/* header: light bar */
+.bar {
+  background: rgba(255, 255, 255, .9);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 8px 24px -20px rgba(15, 27, 51, .5);
+}
+.bar .wrap { height: 68px; }
+.brand { color: var(--ink); }
+.results-nav-link { color: var(--ink) !important; }
+.cta-sm { border-radius: 10px; padding: 10px 18px; box-shadow: 0 8px 18px -10px rgba(31, 168, 85, .9); }
+
+/* hero: deep blue with a soft light glow */
+.hero {
+  background:
+    radial-gradient(70% 80% at 85% 0%, rgba(47, 107, 255, .45), transparent 60%),
+    radial-gradient(60% 70% at 0% 100%, rgba(31, 168, 85, .22), transparent 60%),
+    linear-gradient(160deg, #0B1B3F 0%, #102A66 100%);
+}
+.hero h1 { letter-spacing: -0.03em; }
+.hero h1 .hl { color: #fff; background: linear-gradient(90deg, #2F6BFF, #5B8CFF); }
+.hero .sub .hl { color: #fff; }
+.tag { color: #CFE0FF; background: rgba(47, 107, 255, .16); border-color: rgba(120, 160, 255, .4); }
+.btn-wa { border-radius: 12px; padding: 17px 28px; }
+.btn-wa:hover { box-shadow: 0 18px 34px -12px rgba(31, 168, 85, .8); }
+.note { color: #A9B8D6; }
+.skyline path { fill: var(--paper) !important; }
+
+/* sections and cards */
+.svc { background: var(--paper-2); }
+.card, .plan, .pain .item {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.card:hover, .plan:hover, .pain .item:hover {
+  transform: translateY(-4px);
+  border-color: #C9D7F5;
+  box-shadow: var(--shadow-md);
+}
+.pain .item .q { color: var(--ink); }
+
+/* closing call to action */
+.final {
+  background:
+    radial-gradient(80% 120% at 100% 0%, rgba(47, 107, 255, .45), transparent 60%),
+    linear-gradient(160deg, #0B1B3F, #102A66);
+  padding: 96px 0;
+}
+footer { background: #081430; color: #8C9BB8; padding: 36px 0; }
+
+@media (max-width: 720px) {
+  .section { padding: 64px 0; }
+  .card:hover, .plan:hover, .pain .item:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .plan, .pain .item { transition: none; }
+}

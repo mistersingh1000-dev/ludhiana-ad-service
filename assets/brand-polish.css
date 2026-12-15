@@ -347,3 +347,6 @@ footer{background:#07060b;border-top:1px solid rgba(255,255,255,.06)}
 #plan-enquiry .fa-trust span{font-size:12px;font-weight:700;color:#fed7aa;background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.28);padding:5px 11px;border-radius:999px}
 @media(max-width:960px){#plan-enquiry .form-split{grid-template-columns:1fr;gap:36px}}
 @media(max-width:480px){#plan-enquiry .form-aside{padding:18px}}
+
+/* ---------- Header: Blog link next to Campaign Results (Dec 15) ---------- */
+.bar #navBlog + .results-nav-link{margin-left:0}

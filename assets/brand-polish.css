@@ -321,3 +321,29 @@ footer{background:#07060b;border-top:1px solid rgba(255,255,255,.06)}
   #founder-note .honest{grid-template-columns:1fr;gap:26px;padding:28px 24px}
   #founder-note .honest .photo{order:0;max-width:300px;justify-self:center}
 }
+
+/* ---------- Plan enquiry: form left, "what happens next" right (Dec 15) ---------- */
+#plan-enquiry .form-split{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:56px;align-items:center}
+#plan-enquiry .lead-form{max-width:none}
+#plan-enquiry .form-aside{background:linear-gradient(160deg,rgba(124,58,237,.16),rgba(219,39,119,.10) 55%,rgba(249,115,22,.10));
+  border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:26px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+#plan-enquiry .fa-chat{background:#0f0d16;border:1px solid rgba(255,255,255,.10);border-radius:18px;padding:14px;margin-bottom:22px}
+#plan-enquiry .fa-chat-head{display:flex;align-items:center;gap:8px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08)}
+#plan-enquiry .fa-chat-head strong{font-size:14px;color:#fff}
+#plan-enquiry .fa-chat-head small{margin-left:auto;font-size:11px;color:#25d366;font-weight:700}
+#plan-enquiry .fa-dot{width:28px;height:28px;border-radius:50%;background:var(--las-grad)}
+#plan-enquiry .fa-bubble{max-width:85%;font-size:13.5px;line-height:1.5;padding:9px 12px;border-radius:14px;margin-bottom:8px}
+#plan-enquiry .fa-you{margin-left:auto;background:#005c4b;color:#e9fff6;border-bottom-right-radius:4px}
+#plan-enquiry .fa-me{background:#202c33;color:#e9edef;border-bottom-left-radius:4px}
+#plan-enquiry .fa-note{font-size:10.5px;color:#8a8698;text-align:center;margin-top:4px}
+#plan-enquiry .form-aside h3{color:#fff;font-size:19px;margin-bottom:14px}
+#plan-enquiry .fa-steps{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:12px}
+#plan-enquiry .fa-steps li{display:flex;gap:12px;align-items:flex-start}
+#plan-enquiry .fa-ic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--las-grad);color:#fff}
+#plan-enquiry .fa-ic svg{width:18px;height:18px}
+#plan-enquiry .fa-steps strong{display:block;color:#fff;font-size:14.5px}
+#plan-enquiry .fa-steps li span:not(.fa-ic){display:block;color:#bdb8cc;font-size:13.5px;line-height:1.5}
+#plan-enquiry .fa-trust{display:flex;flex-wrap:wrap;gap:8px}
+#plan-enquiry .fa-trust span{font-size:12px;font-weight:700;color:#fed7aa;background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.28);padding:5px 11px;border-radius:999px}
+@media(max-width:960px){#plan-enquiry .form-split{grid-template-columns:1fr;gap:36px}}
+@media(max-width:480px){#plan-enquiry .form-aside{padding:18px}}

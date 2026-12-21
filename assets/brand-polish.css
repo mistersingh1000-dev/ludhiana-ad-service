@@ -347,3 +347,27 @@ footer{background:#07060b;border-top:1px solid rgba(255,255,255,.06)}
 #plan-enquiry .fa-trust span{font-size:12px;font-weight:700;color:#fed7aa;background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.28);padding:5px 11px;border-radius:999px}
 @media(max-width:960px){#plan-enquiry .form-split{grid-template-columns:1fr;gap:36px}}
 @media(max-width:480px){#plan-enquiry .form-aside{padding:18px}}
+
+/* Pricing v3 (21 Dec 2026): 4 plans, 20% fee rule, AI reel add-on */
+#pricing .wrap{max-width:1180px}
+#pricing .plans{grid-template-columns:repeat(4,minmax(0,1fr))}
+#pricing .plan{padding:30px 20px 22px}
+#pricing .plan .amt span{font-size:14px;font-weight:600;color:#6b6478}
+#pricing .plan .fee-rule{margin:0 0 16px;padding:10px 12px;border-radius:12px;background:#ecfdf3;border:1px dashed #22a05a;font-size:12.5px;line-height:1.45;color:#14532d;display:flex;flex-direction:column;gap:2px}
+#pricing .plan .fee-rule b{font-weight:800}
+#pricing .plan .pick{margin-top:auto}
+#pricing .plan ul{margin-bottom:16px}
+#pricing .plan-extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:26px}
+#pricing .px-card{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:20px}
+#pricing .px-card.px-reel{background:linear-gradient(120deg,rgba(124,58,237,.28),rgba(249,115,22,.18));border-color:rgba(251,146,60,.55)}
+#pricing .px-ic{flex:none;width:42px;height:42px;border-radius:12px;background:var(--las-grad);color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center}
+#pricing .px-card h3{margin:0 0 6px;font-size:17px;color:#fff}
+#pricing .px-card p{margin:0;font-size:13.5px;line-height:1.55;color:#d6d1e4}
+#pricing .px-card b{color:#fff}
+#pricing .price-note a{color:var(--las-orange-soft)}
+@media(max-width:1060px){#pricing .plans{grid-template-columns:repeat(2,minmax(0,1fr))}#pricing .plan-extras{grid-template-columns:1fr}}
+@media(max-width:600px){#pricing .plans{grid-template-columns:1fr}}
+#pricing .plan .fee-rule{margin-top:auto}
+#pricing .plan .pick{margin-top:0}
+#pricing .plan.pop{padding-top:46px}
+#pricing .plan.pop .badge{top:14px}

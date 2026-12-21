@@ -13,6 +13,7 @@
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f8f5ef;color:#17204a}.wrap{max-width:1100px;margin:auto;padding:40px 20px}.head{text-align:center;margin-bottom:32px}.head h1{margin:0 0 10px;font-size:34px}.head p{color:#6c6259}.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.plan{background:white;border:1px solid #eadbc6;border-radius:18px;padding:24px;box-shadow:0 10px 28px rgba(0,0,0,.06)}.plan.pop{border:2px solid #ff8a1e}.badge{display:inline-block;background:#ff8a1e;color:#151b42;font-weight:700;font-size:12px;padding:6px 10px;border-radius:999px;margin-bottom:12px}.name{font-size:22px;font-weight:800}.price{font-size:38px;font-weight:900;margin:10px 0}.breakdown{font-size:14px;color:#6f6257;background:#fff6e9;padding:10px 12px;border-radius:10px;margin-bottom:12px}.duration{font-weight:700;margin-bottom:16px}.features{list-style:none;padding:0;margin:0}.features li{padding:8px 0;border-bottom:1px solid #f0e8dc}.features li:last-child{border:0}.note{font-size:12px;color:#7d7067;margin-top:16px}.btn{display:block;margin-top:18px;text-align:center;text-decoration:none;background:#1fa855;color:white;font-weight:800;padding:13px 16px;border-radius:12px}.btn:hover{background:#15803c}.foot{text-align:center;margin-top:28px;color:#6f6257;font-size:14px}@media(max-width:800px){.plans{grid-template-columns:1fr}.plan.pop{transform:none}.head h1{font-size:28px}}
 .plans{grid-template-columns:repeat(4,1fr)}.plan{display:flex;flex-direction:column;position:relative}.plan.pop .badge{position:absolute;top:-12px;right:16px;margin:0}.fee{margin-top:14px;font-size:13px;line-height:1.5;background:#ecfdf3;border:1px dashed #1fa855;color:#14532d;padding:10px 12px;border-radius:10px}.fee{margin-top:auto!important}.wa-hint{margin-top:14px;font-size:12.5px;color:#6f6257;text-align:center}.wa-hint+.btn{margin-top:8px}.features{margin-bottom:16px}.wrap{max-width:1240px}.box.reel,.box.terms{grid-column:1/-1}.box.reel h2{margin:0}.box.reel{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}.box.reel p{margin:0}.info{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}.box{background:#fff;border:1px solid #eadbc6;border-radius:18px;padding:22px}.box h2{margin:0 0 10px;font-size:20px}.box p,.box li{font-size:14.5px;line-height:1.6;color:#3b3550}.box ul,.box ol{margin:0;padding-left:20px}.box.reel{background:#fff6e9;border-color:#ff8a1e}@media(max-width:1000px){.plans{grid-template-columns:1fr 1fr}}@media(max-width:800px){.plans,.info{grid-template-columns:1fr}}
 .box.accept{margin-top:18px;background:#fff6e9;border-color:#ff8a1e}.foot a{color:#6d28d9}
+.pdf-dl{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#fff;border:2px solid #6d28d9;border-radius:16px;padding:16px 20px;margin:0 0 24px}.pdf-dl span{font-size:14px;color:#6f6257}.pdf-btn{background:linear-gradient(100deg,#7c3aed,#db2777,#f97316);color:#fff;text-decoration:none;font-weight:800;padding:12px 20px;border-radius:12px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -22,6 +23,7 @@
     <p>LAS Media Ads Agency — Pan-India Business Promotion & Lead Generation</p>
     <p><b>Plan fee ek baar. Advertising budget alag hai, aap seedha Meta ko pay karte hain. Pehle ad budget par 0% fee, uske baad har budget par 20% fee.</b></p>
   </div>
+  <div class="pdf-dl"><div><b>📄 Meta Ads Setup &amp; Pricing PDF</b><br><span>Saare plans, 20% fee, payment rules aur terms ek PDF me (English). Download karke save ya share kar sakte hain.</span></div><a class="pdf-btn" href="/docs/LAS-Media-Meta-Ads-Pricing-and-Terms.pdf" download target="_blank" rel="noopener">Download PDF</a></div>
   <div class="plans">
     <div class="plan">
       <div class="name">7 Din Meta Ads Plan</div>
@@ -31,8 +33,8 @@
       <ul class="features">
         <li>✅ Page + ad account setup, pixel</li>
         <li>✅ 2 ad posters</li>
-        <li>✅ 1 campaign</li>
-        <li>✅ End me result report</li>
+        <li>✅ 1 campaign (1 ad running)</li>
+        <li>✅ Final result report</li>
       </ul>
       <div class="fee"><b>👉 Pehla ad budget: 0% fee</b><br>Uske baad har budget par 20% fee</div>
       <div class="wa-hint">👇 Is plan ke baare me baat karne ke liye button dabayein</div>
@@ -47,8 +49,8 @@
       <ul class="features">
         <li>✅ 7 din wala sab kuch</li>
         <li>✅ 3 ad posters</li>
-        <li>✅ Campaign optimization</li>
-        <li>✅ Result report</li>
+        <li>✅ 1 campaign (1 ad running)</li>
+        <li>✅ Optimization + report</li>
       </ul>
       <div class="fee"><b>👉 Pehla ad budget: 0% fee</b><br>Uske baad har budget par 20% fee</div>
       <div class="wa-hint">👇 Is plan ke baare me baat karne ke liye button dabayein</div>
@@ -62,7 +64,7 @@
       <div class="duration">⏳ 1 Mahina</div>
       <ul class="features">
         <li>✅ 4 ad posters</li>
-        <li>✅ 2 campaigns</li>
+        <li>✅ 2 campaigns (2 ads running)</li>
         <li>✅ Weekly optimization</li>
         <li>✅ Weekly WhatsApp update + monthly report</li>
       </ul>
@@ -79,7 +81,7 @@
       <div class="duration">⏳ 3 Mahine</div>
       <ul class="features">
         <li>✅ 12 ad posters</li>
-        <li>✅ Leads + retargeting campaigns</li>
+        <li>✅ 6 campaigns (6 ads running)</li>
         <li>✅ Weekly optimization</li>
         <li>✅ Weekly WhatsApp update + monthly report</li>
       </ul>

@@ -377,3 +377,33 @@ footer{background:#07060b;border-top:1px solid rgba(255,255,255,.06)}
 #pricing .pdf-dl b{display:block;color:#fff;font-size:17px;margin-bottom:4px}
 #pricing .pdf-dl span{color:#d6d1e4;font-size:13.5px}
 #pricing .pdf-btn{background:var(--las-grad);color:#fff;text-decoration:none;font-weight:800;padding:12px 22px;border-radius:12px;white-space:nowrap}
+
+/* ---------- Services: "Hum yeh sab kaam karte hain" (Dec 21) ---------- */
+#core-meta-section{background:var(--las-tint)}
+#core-meta-section h2{max-width:none}
+#core-meta-section .do-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+#core-meta-section .do-item{position:relative;background:#fff;border:1px solid var(--las-line);border-radius:var(--las-radius);box-shadow:var(--las-shadow);padding:20px 18px 18px;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+#core-meta-section .do-item:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--las-grad)}
+#core-meta-section .do-item:hover{transform:translateY(-3px);box-shadow:var(--las-shadow-hover)}
+#core-meta-section .do-ic{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:var(--las-grad);color:#fff;box-shadow:0 8px 20px rgba(219,39,119,.22)}
+#core-meta-section .do-ic svg{width:22px;height:22px}
+#core-meta-section .do-ok{position:absolute;top:16px;right:14px;width:24px;height:24px;border-radius:50%;background:#e8f8ee;color:#16a34a;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+#core-meta-section .do-item h3{font-size:16px;line-height:1.3;margin:14px 0 6px;color:var(--las-text)}
+#core-meta-section .do-item p{font-size:13.5px;line-height:1.5;margin:0;color:var(--las-muted)}
+#core-meta-section .do-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px;padding:20px 24px;border-radius:18px;background:var(--las-black-2);color:#fff}
+#core-meta-section .do-cta b{display:block;font-size:18px;margin-bottom:4px}
+#core-meta-section .do-cta span{color:#d6d1e4;font-size:14px}
+#core-meta-section .do-btn{background:#1fae5b;color:#fff;text-decoration:none;font-weight:800;padding:12px 22px;border-radius:12px;white-space:nowrap}
+#core-meta-section .do-btn:hover{background:#17924b}
+@media(max-width:900px){#core-meta-section .do-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+  #core-meta-section .do-grid{gap:12px;margin-top:22px}
+  #core-meta-section .do-item{padding:16px 14px 14px}
+  #core-meta-section .do-ic{width:38px;height:38px;border-radius:10px}
+  #core-meta-section .do-ic svg{width:19px;height:19px}
+  #core-meta-section .do-ok{top:12px;right:10px;width:20px;height:20px;font-size:11px}
+  #core-meta-section .do-item h3{font-size:14.5px;margin:10px 0 4px}
+  #core-meta-section .do-item p{font-size:12.5px}
+  #core-meta-section .do-cta{padding:18px;text-align:center;justify-content:center}
+  #core-meta-section .do-btn{width:100%;text-align:center}
+}

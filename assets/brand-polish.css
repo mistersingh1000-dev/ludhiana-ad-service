@@ -297,12 +297,49 @@ footer{background:#07060b;border-top:1px solid rgba(255,255,255,.06)}
 @media(prefers-reduced-motion:reduce){#service-cities .rv-pin:before{animation:none}}
 @media(max-width:600px){#service-cities .rv-stat{padding:8px 11px}#service-cities .rv-stat b{font-size:15px}#service-cities .rv-stat span{font-size:10.5px}}
 
-/* ---------- Get started: 6 steps, 3 per row (Dec 15) ---------- */
-#get-started .checks{grid-template-columns:repeat(3,minmax(0,1fr))}
-#get-started .check{padding:22px}
-#get-started .step-no{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--las-orange);margin-bottom:3px}
-@media(max-width:900px){#get-started .checks{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){#get-started .checks{grid-template-columns:1fr}}
+/* ---------- Get started: what the client shares / what we do (Dec 22) ---------- */
+#get-started h2{max-width:none}
+#get-started ul,#get-started ol{list-style:none;margin:0;padding:0}
+#get-started h4{margin:0;font-size:15.5px;line-height:1.3;font-weight:800;letter-spacing:-.01em;color:var(--las-text)}
+#get-started .gs-split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;margin-top:32px}
+#get-started .gs-client,#get-started .gs-us{border-radius:24px;padding:30px}
+#get-started .gs-client{background:var(--las-tint);border:1px solid var(--las-line)}
+#get-started .gs-title{font-size:22px;line-height:1.25;font-weight:800;margin:0 0 22px;color:var(--las-text)}
+#get-started .gs-group+.gs-group{margin-top:24px}
+#get-started .gs-label{font-size:14px;font-weight:700;color:var(--las-muted);margin-bottom:10px}
+#get-started .gs-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#get-started .gs-tile{background:#fff;border:1px solid var(--las-line);border-radius:16px;padding:16px;box-shadow:var(--las-shadow)}
+#get-started .gs-tile p,#get-started .gs-access p{margin:3px 0 0;font-size:13.5px;line-height:1.45;color:var(--las-muted)}
+#get-started .gs-ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:rgba(124,58,237,.10);color:var(--las-purple)}
+#get-started .gs-ic svg{width:22px;height:22px}
+#get-started .gs-tile .gs-ic{margin-bottom:12px}
+#get-started .gs-fb{background:#1877f2;color:#fff}
+#get-started .gs-ig{background:linear-gradient(45deg,#f97316,#db2777 50%,#7c3aed);color:#fff}
+#get-started .gs-wa{background:#1fae5b;color:#fff}
+#get-started .gs-access{display:flex;align-items:center;gap:14px;margin-top:12px;padding:16px;border-radius:16px;background:#fff;border:1.5px solid rgba(124,58,237,.35)}
+#get-started .gs-access .gs-ic{background:var(--las-grad);color:#fff}
+#get-started .gs-goals{display:flex;flex-wrap:wrap;gap:8px}
+#get-started .gs-goals li{display:inline-flex;align-items:center;gap:6px;padding:9px 11px;border-radius:999px;background:#fff;border:1px solid var(--las-line);font-size:13.5px;font-weight:700;color:var(--las-text)}
+#get-started .gs-goals svg{width:17px;height:17px;color:var(--las-pink)}
+#get-started .gs-us{display:flex;flex-direction:column;background:radial-gradient(90% 60% at 100% 0%,rgba(124,58,237,.45),transparent 70%),radial-gradient(80% 50% at 0% 100%,rgba(249,115,22,.22),transparent 70%),var(--las-black-2);color:#fff}
+#get-started .gs-us .gs-title,#get-started .gs-us h4{color:#fff}
+#get-started .gs-steps li{position:relative;display:flex;gap:14px;padding-bottom:20px}
+#get-started .gs-steps li:not(:last-child):before{content:"";position:absolute;left:16px;top:36px;bottom:2px;width:2px;background:rgba(255,255,255,.18)}
+#get-started .gs-num{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--las-grad);font-size:15px;font-weight:800}
+#get-started .gs-steps p{margin:3px 0 0;font-size:14px;line-height:1.5;color:#d6d1e4}
+#get-started .gs-chat{align-self:flex-start;margin:0 0 22px 48px;padding:10px 14px;border-radius:4px 14px 14px 14px;background:#d9fdd3;color:#0b3b22;font-size:14px;line-height:1.4}
+#get-started .gs-chat b{display:block;font-size:12.5px;color:#15803d}
+#get-started .gs-btn{margin-top:auto;padding:15px 18px;border-radius:13px;background:#15803d;color:#fff;font-size:15.5px;font-weight:800;text-align:center;text-decoration:none}
+#get-started .gs-btn:hover{background:#0f6630}
+#get-started .gs-plans{margin-top:6px;padding:10px;color:#fdba74;font-size:14.5px;font-weight:700;text-align:center;text-decoration:none}
+#get-started .gs-plans:hover{color:#fff}
+@media(max-width:980px){#get-started .gs-split{grid-template-columns:1fr}}
+@media(max-width:600px){
+  #get-started .gs-client,#get-started .gs-us{padding:22px 16px;border-radius:20px}
+  #get-started .gs-tiles{grid-template-columns:1fr;gap:10px}
+  #get-started .gs-tile{display:flex;align-items:center;gap:14px;padding:13px 14px}
+  #get-started .gs-tile .gs-ic{margin:0}
+}
 
 /* ---------- Founder note: text left, big photo right (Dec 15) ---------- */
 #founder-note .honest{display:grid;grid-template-columns:1fr 360px;gap:48px;align-items:center;padding:44px 48px;

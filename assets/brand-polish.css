@@ -407,3 +407,6 @@ footer{background:#07060b;border-top:1px solid rgba(255,255,255,.06)}
   #core-meta-section .do-cta{padding:18px;text-align:center;justify-content:center}
   #core-meta-section .do-btn{width:100%;text-align:center}
 }
+
+/* Homepage: hide "Data coverage & verification" card under Campaign Results (owner request, Dec 22) */
+#results .result-panel{display:none}

@@ -407,3 +407,34 @@ footer{background:#07060b;border-top:1px solid rgba(255,255,255,.06)}
   #core-meta-section .do-cta{padding:18px;text-align:center;justify-content:center}
   #core-meta-section .do-btn{width:100%;text-align:center}
 }
+
+/* ---------- Digital services: picture cards + Hinglish copy (Dec 22) ---------- */
+#digital-services-section h2{max-width:none}
+#digital-services-section .svc-grid{gap:22px}
+#digital-services-section .ds-card{display:flex;flex-direction:column;padding:0;min-height:0;border-radius:20px}
+#digital-services-section .ds-visual{background:
+    radial-gradient(75% 90% at 85% 0%,rgba(124,58,237,.50),transparent 70%),
+    radial-gradient(70% 80% at 5% 100%,rgba(249,115,22,.30),transparent 70%),var(--las-black-2)}
+#digital-services-section .ds-visual svg{display:block;width:100%;height:auto}
+#digital-services-section .ds-body{display:flex;flex-direction:column;flex:1;padding:22px 22px 20px}
+#digital-services-section .ds-card h3{font-size:20px;line-height:1.25;font-weight:800;margin:0}
+#digital-services-section .ds-card p{font-size:15px;line-height:1.6;margin:8px 0 14px}
+#digital-services-section .ds-tags{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+#digital-services-section .ds-tags li{font-size:12.5px;font-weight:700;color:var(--las-purple);background:rgba(124,58,237,.08);padding:5px 10px;border-radius:999px}
+#digital-services-section .ds-link{margin-top:auto;padding:12px 0 2px;border-top:1px solid var(--las-line);color:#15803d;font-size:15px;font-weight:800;text-decoration:none;display:flex;justify-content:space-between}
+#digital-services-section .ds-link:hover{color:#0f6630}
+#digital-services-section .ds-link span{transition:transform .2s ease}
+#digital-services-section .ds-link:hover span{transform:translateX(4px)}
+#digital-services-section .ds-cta{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;margin-top:26px;padding:22px 26px;border-radius:20px;background:var(--las-black-2);color:#fff}
+#digital-services-section .ds-cta b{display:block;font-size:19px;margin-bottom:4px}
+#digital-services-section .ds-cta div span{color:#d6d1e4;font-size:14.5px;line-height:1.55}
+#digital-services-section .ds-btn{flex:none;background:#15803d;color:#fff;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:12px;text-align:center}
+#digital-services-section .ds-btn:hover{background:#0f6630}
+#digital-services-section .ds-note{margin:16px 0 0;font-size:13px;line-height:1.6;color:var(--las-muted);max-width:none}
+@media(max-width:600px){
+  #digital-services-section .svc-grid{gap:18px}
+  #digital-services-section .ds-visual svg{height:168px}
+  #digital-services-section .ds-body{padding:18px 18px 16px}
+  #digital-services-section .ds-cta{flex-direction:column;align-items:stretch;padding:20px}
+}
+@media(prefers-reduced-motion:reduce){#digital-services-section .ds-link span{transition:none}}

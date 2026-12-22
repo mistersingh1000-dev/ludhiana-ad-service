@@ -457,3 +457,7 @@ footer{background:#07060b;border-top:1px solid rgba(255,255,255,.06)}
   #founder-note .founder-id{display:none}
 }
 @media(min-width:821px){#founder-note .founder-fig figcaption{display:none}}
+
+/* Portfolio top CTA (Dec 22) */
+#website-portfolio .web-top-cta{display:inline-flex;align-items:center;margin-top:18px;padding:12px 22px;border-radius:12px;background:#1fae5b;color:#fff;font-weight:800;text-decoration:none;box-shadow:0 10px 24px -10px rgba(31,174,91,.6)}
+#website-portfolio .web-top-cta:hover{background:#17924b}

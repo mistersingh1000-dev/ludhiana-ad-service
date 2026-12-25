@@ -99,3 +99,20 @@ tr.total td{font-weight:700;background:#fcfbfe}
   .stats{margin-top:-28px}
   .btn-ghost{margin:12px 0 0}
 }
+
+/* bar chart + service box + figure */
+.chart{margin:8px 0 28px;padding:20px 22px;border:1px solid var(--las-line);border-radius:var(--las-radius);background:#fff;box-shadow:var(--las-shadow)}
+.chart figcaption{font-weight:700;margin-bottom:12px;font-family:"Bricolage Grotesque",Inter,sans-serif}
+.bar{display:grid;grid-template-columns:minmax(120px,190px) 1fr 84px;align-items:center;gap:12px;margin:8px 0;font-size:15px}
+.bar-l{color:#2c2838}
+.bar-t{background:var(--las-tint);border-radius:999px;height:12px;overflow:hidden}
+.bar-t i{display:block;height:100%;background:var(--las-grad);border-radius:999px}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.svc-box{background:var(--las-tint);border-radius:var(--las-radius);padding:6px 24px 14px;margin:36px 0 0}
+.svc-box h2{margin-top:22px}
+.post-fig{margin:24px auto;text-align:center}
+.post-fig img{max-width:100%;height:auto;border-radius:14px;box-shadow:var(--las-shadow)}
+.post-fig figcaption{font-size:14px;color:var(--las-muted);margin-top:8px}
+@media (max-width:600px){.bar{grid-template-columns:1fr 70px;gap:6px 10px}.bar-t{grid-column:1 / -1;grid-row:2}.bar-l{grid-row:1}}
+.table-scroll table:not(:has(thead)){min-width:0}
+.table-scroll table:not(:has(thead)) td:first-child{color:var(--las-muted);width:42%}

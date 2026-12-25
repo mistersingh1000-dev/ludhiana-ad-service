@@ -37,6 +37,11 @@
   ],
   "redirects": [
     {
+      "source": "/docs/LAS-Media-Meta-Ads-Setup-Plans-and-Pricing.pdf",
+      "destination": "/docs/LAS-Media-Ads-Pricing-and-Terms.pdf",
+      "permanent": false
+    },
+    {
       "source": "/premium-packages.html",
       "destination": "/packages.html",
       "permanent": false

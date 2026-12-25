@@ -15,7 +15,7 @@ from posts import POSTS  # noqa: E402
 
 SITE = "https://ads.lasmediaagency.online"
 WA = "https://wa.me/917009732517?text=" + (
-    "Hi%2C%20I%20read%20your%20blog%20on%20your%20website.%20May%20I%20know%20your%20plans%3F"
+    "Hello%2C%20I%20got%20your%20number%20from%20your%20website.%20I%20am%20interested%20in%20your%20plans%20and%20services."
 )
 FONTS = (
     '<link rel="preconnect" href="https://fonts.googleapis.com">'
@@ -65,14 +65,14 @@ def head(title, desc, url, extra_ld, og_type="article"):
 <body>
 <header class="blog-bar"><div class="wrap">
   <a class="blog-brand" href="/"><img src="/assets/logo-96.webp" width="34" height="34" alt="LAS Media Ads Agency logo">LAS Media Ads Agency</a>
-  <nav class="blog-nav"><a href="/">Home</a><a href="/blog/"{' aria-current="page"' if url.endswith('/blog/') else ''}>Blog</a><a href="/results.html">Campaign Results</a><a href="/packages.html">Packages</a></nav>
-  <a class="blog-cta" href="{WA}">WhatsApp</a>
+  <nav class="blog-nav"><a href="/">Home</a><a href="/blog/"{' aria-current="page"' if url.endswith('/blog/') else ''}>Blog</a><a href="/results.html">Campaign Results</a><a href="/packages.html">Ads Setup &amp; Pricing</a></nav>
+  <a class="blog-cta" href="{WA}">Contact us on WhatsApp</a>
 </div></header>
 """
 
 
 FOOT = f"""<footer class="blog-foot"><div class="wrap">
-  <div><a href="/">Home</a> · <a href="/blog/">Blog</a> · <a href="/packages.html">Packages</a> · <a href="/results.html">Campaign Results</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a></div>
+  <div><a href="/">Home</a> · <a href="/blog/">Blog</a> · <a href="/packages.html">Ads Setup &amp; Pricing</a> · <a href="/results.html">Campaign Results</a> · <a href="/terms.html">Terms &amp; Conditions</a> · <a href="/refund-policy.html">Refund Policy</a> · <a href="/privacy-policy.html">Privacy Policy</a></div>
   <div>Facebook &amp; Instagram ads for businesses across India, from Ludhiana, Punjab · © 2026 LAS Media Ads Agency · <a href="{WA}">WhatsApp</a></div>
 </div></footer>
 </body>
@@ -82,9 +82,9 @@ FOOT = f"""<footer class="blog-foot"><div class="wrap">
 
 def cta():
     return f"""<div class="cta-box">
-  <h2>Aapke business ke liye bhi aise ads chahiye?</h2>
-  <p>Facebook &amp; Instagram ads setup aur management, packages ₹1,000 se. Ad budget alag, seedha Meta ko.</p>
-  <a class="btn-wa" href="{WA}">{WA_ICON} WhatsApp par baat karein</a><a class="btn-ghost" href="/packages.html">Packages dekhein</a>
+  <h2>Want results like this for your business?</h2>
+  <p>We set up and manage Facebook &amp; Instagram ads for businesses across India. Ad setup is ₹1,000 one time, and you pay your ad budget directly to Meta.</p>
+  <a class="btn-wa" href="{WA}">{WA_ICON} Contact us on WhatsApp</a><a class="btn-ghost" href="/packages.html">See ads setup &amp; pricing</a>
 </div>"""
 
 
@@ -146,6 +146,15 @@ def build_post(p, others):
             f"<h3>{e(q)}</h3><p>{a}</p>" for q, a in p["faq"]
         ) + "</section>"
     related = "".join(card(o) for o in others[:3])
+    ctitle, rows = p["chart"]
+    mx = max(v for _, v in rows)
+    fmt = (lambda v: f"{v:,.0f}") if mx > 2000 else (lambda v: f"₹{v:,.2f}")
+    chart = '<figure class="chart"><figcaption>' + e(ctitle) + '</figcaption>' + "".join(
+        f'<div class="bar"><span class="bar-l">{e(l)}</span><span class="bar-t"><i style="width:{max(3, v / mx * 100):.1f}%"></i></span><b>{fmt(v)}</b></div>'
+        for l, v in rows) + '</figure>'
+    service = f'''<div class="svc-box"><h2>Need this for your business?</h2>
+<p>LAS Media Ads Agency runs {e(p["service"][0].lower() + p["service"][1:])}. We set up the ad account, design the posters, run the campaigns and send you the results on WhatsApp.</p>
+<ul><li><a href="/packages.html">Ads setup &amp; pricing</a></li><li><a href="/results.html">See all our campaign results</a></li><li><a href="/#meta-management-section">How we manage your Meta ads</a></li></ul></div>'''
     out = head(p["title"], p["description"], url, [article_ld, crumbs_ld] + faq_ld(p))
     out += f"""<section class="blog-hero"><div class="wrap"><div class="narrow" style="margin:0">
   <div class="crumbs"><a href="/">Home</a> › <a href="/blog/">Blog</a> › Case study</div>
@@ -157,7 +166,9 @@ def build_post(p, others):
 <main>
 <div class="wrap"><div class="stats">{stats}</div></div>
 <article><div class="wrap"><div class="narrow">
+{chart}
 {p['body']}
+{service}
 {faq}
 <p class="note">Numbers above are taken from the client's Meta Ads Manager (lifetime view) as shared with us. A messaging conversation means someone started a WhatsApp/Messenger chat from the ad; it is not the same as a confirmed sale. Results depend on the offer, location, creative and budget, so we never promise fixed numbers.</p>
 {cta()}
@@ -192,7 +203,7 @@ def build_index(posts):
     out += f"""<section class="blog-hero"><div class="wrap">
   <span class="eyebrow">Blog · Client case studies</span>
   <h1>Real Meta ads results from real businesses</h1>
-  <p class="lead">Har post ek client ki kahani hai: kya ad chalaya, kitna kharcha hua, kitni enquiries aayi. Saare numbers Meta Ads Manager se, bina badhaye.</p>
+  <p class="lead">Each post is one client's story: what ad we ran, how much it cost and how many enquiries it brought. Every number comes straight from Meta Ads Manager.</p>
 </div></section>
 <main><div class="wrap" style="padding:40px 20px 56px">
 <div class="cards">{''.join(card(p) for p in posts)}</div>

@@ -5,3 +5,4 @@ Disallow: /panel/
 Disallow: /api/
 
 Sitemap: https://ads.lasmediaagency.online/sitemap.xml
+Sitemap: https://ads.lasmediaagency.online/blog/sitemap.xml

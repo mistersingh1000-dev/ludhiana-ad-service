@@ -180,38 +180,13 @@ def build_post(p, others):
     return out
 
 
-def build_index(posts):
-    url = SITE + "/blog/"
-    ld = {
-        "@context": "https://schema.org",
-        "@type": "Blog",
-        "name": "LAS Media Ads Agency Blog: Meta Ads Client Results",
-        "url": url,
-        "publisher": PUBLISHER,
-        "blogPost": [
-            {"@type": "BlogPosting", "headline": p["h1"], "url": f"{SITE}/blog/{p['slug']}.html",
-             "datePublished": p["date"]}
-            for p in posts
-        ],
-    }
-    out = head(
-        "Facebook & Instagram Ads Case Studies | LAS Media Ads Agency Blog",
-        "Real Meta ads results from our clients: cost per lead, WhatsApp enquiries and reach, with "
-        "the exact campaigns we ran for insurance, healthcare, interiors and more.",
-        url, [ld], og_type="website",
-    )
-    out += f"""<section class="blog-hero"><div class="wrap">
-  <span class="eyebrow">Blog · Client case studies</span>
-  <h1>Real Meta ads results from real businesses</h1>
-  <p class="lead">Each post is one client's story: what ad we ran, how much it cost and how many enquiries it brought. Every number comes straight from Meta Ads Manager.</p>
-</div></section>
-<main><div class="wrap" style="padding:40px 20px 56px">
-<div class="cards">{''.join(card(p) for p in posts)}</div>
-{cta()}
-</div></main>
-"""
-    out += FOOT
-    return out
+def write_posts_json(posts):
+    """Lists the static posts for api/blog/public.js, which renders the /blog/ index
+    together with the posts written in /blog-admin."""
+    keys = ("slug", "tag", "h1", "description", "card_stat", "card_stat_label", "date")
+    with open("blog/posts.json", "w", encoding="utf-8") as f:
+        json.dump([{k: p.get(k, "") for k in keys} for p in posts], f, ensure_ascii=False, indent=1)
+        f.write("\n")
 
 
 def update_sitemap(posts):
@@ -233,9 +208,9 @@ def main():
     for i, p in enumerate(POSTS):
         others = POSTS[i + 1:] + POSTS[:i]
         open(f"blog/{p['slug']}.html", "w", encoding="utf-8").write(build_post(p, others))
-    open("blog/index.html", "w", encoding="utf-8").write(build_index(POSTS))
+    write_posts_json(POSTS)
     update_sitemap(POSTS)
-    print(f"Built {len(POSTS)} posts + blog index")
+    print(f"Built {len(POSTS)} posts + blog/posts.json")
 
 
 if __name__ == "__main__":

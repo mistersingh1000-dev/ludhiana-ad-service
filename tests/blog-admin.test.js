@@ -43,6 +43,24 @@ const sample = (extra = {}) => ({
 test('cleans unsafe HTML', () => {
   const dirty = '<p onclick="x()">Hi<script>alert(1)</script></p><a href="javascript:alert(1)">x</a><img src="https://evil.test/a.png"><h1>T</h1><p></p><div style="color:red">D</div>';
   assert.equal(cleanBody(dirty), '<p>Hi</p><a>x</a><h2>T</h2><p>D</p>');
+  const cases = {
+    '<p>1 &lt;script&gt; & "2"</p>': '<p>1 &lt;script&gt; &amp; &quot;2&quot;</p>',
+    '<a href="java\nscript:alert(1)">x</a><a href="//evil.test">y</a><a href="/\\\\evil.test">z</a>': '<a>x</a><a>y</a><a>z</a>',
+    '<a href="&#106;avascript:alert(1)">x</a>': '<a>x</a>',
+    '<a href=\'/a"onclick="x\'>x</a>': '<a href="/a&quot;onclick=&quot;x">x</a>',
+    '<a href="https://ads.lasmediaagency.online.evil.test/">x</a>': '<a href="https://ads.lasmediaagency.online.evil.test/" rel="noopener" target="_blank">x</a>',
+    '<svg><style><img src=x onerror=alert(1)></style></svg><p>ok</p>': '<p>ok</p>',
+    '<math><mtext><script>alert(1)</script></mtext></math>after': 'after',
+    '<p><ul><li><b>A</b></li></ul></p>': '<ul><li><strong>A</strong></li></ul>',
+    '<p>one<br>two</p><p><br></p>': '<p>one<br>two</p>',
+    '<table><tr><td>1</td><td></td></tr></table>': '<table><tr><td>1</td><td></td></tr></table>',
+    '<img src="/blog/media/0123456789abcdef01234567.jpg" alt=\'a"b\' onerror=x>': '<img src="/blog/media/0123456789abcdef01234567.jpg" alt="a&quot;b" loading="lazy">',
+    '<p>open <strong>never closed': '<p>open <strong>never closed</strong></p>',
+  };
+  for (const [input, expected] of Object.entries(cases)) {
+    assert.equal(cleanBody(input), expected);
+    assert.equal(cleanBody(expected), expected, 'cleaning twice changes nothing');
+  }
   assert.equal(slugify('Gym & Yoga: ₹500 a day!'), 'gym-and-yoga-rs-500-a-day');
 });
 

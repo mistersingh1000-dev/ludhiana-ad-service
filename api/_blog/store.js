@@ -5,7 +5,8 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
-const PREFIX = 'blog/';
+// Preview deployments share the store but not the posts or the login.
+const PREFIX = process.env.VERCEL_ENV === 'production' ? 'blog/' : 'blog-preview/';
 const localDir = () => process.env.BLOG_LOCAL_DIR || '';
 
 export class ConflictError extends Error {}

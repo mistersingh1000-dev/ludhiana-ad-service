@@ -33,6 +33,19 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/blog-admin(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; img-src 'self' blob: data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+        }
+      ]
     }
   ],
   "redirects": [
@@ -50,6 +63,43 @@
       "source": "/surat-gujarat-meta-ads-packages.html",
       "destination": "/packages.html",
       "permanent": false
+    },
+    {
+      "source": "/blog/admin",
+      "destination": "/blog-admin",
+      "permanent": false
+    },
+    {
+      "source": "/blog/admin/",
+      "destination": "/blog-admin",
+      "permanent": false
+    }
+  ],
+  "functions": {
+    "api/blog/*.js": {
+      "includeFiles": "blog/posts.json"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/blog",
+      "destination": "/api/blog/public?view=index"
+    },
+    {
+      "source": "/blog/",
+      "destination": "/api/blog/public?view=index"
+    },
+    {
+      "source": "/blog/sitemap.xml",
+      "destination": "/api/blog/public?view=sitemap"
+    },
+    {
+      "source": "/blog/media/:file",
+      "destination": "/api/blog/public?view=media&file=:file"
+    },
+    {
+      "source": "/blog/:slug([a-z0-9-]+).html",
+      "destination": "/api/blog/public?view=post&slug=:slug"
     }
   ]
 }

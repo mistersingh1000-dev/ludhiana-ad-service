@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Blog Admin | LAS Media Ads Agency</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="/blog-admin/admin.css?v=1">
+</head>
+<body>
+<header class="bar">
+  <img src="/assets/logo-96.webp" width="32" height="32" alt="">
+  <strong>Blog Admin</strong>
+  <nav id="nav" hidden>
+    <a href="/blog/" target="_blank" rel="noopener">View blog</a>
+    <button type="button" id="open-account">Account</button>
+  </nav>
+</header>
+<main>
+  <p id="loading" class="muted center">Loading…</p>
+
+  <section id="view-login" class="box small" hidden>
+    <h1>Sign in</h1>
+    <form id="login-form">
+      <label>User ID <input name="user" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <p class="error" role="alert"></p>
+      <button class="primary wide">Sign in</button>
+    </form>
+  </section>
+
+  <section id="view-setup" class="box small" hidden>
+    <h1>Create your login</h1>
+    <p class="muted">Choose the user ID and password you will use to write blog posts. This is done only once.</p>
+    <form id="setup-form">
+      <label>Setup code <input name="code" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
+      <label>User ID <input name="user" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3"></label>
+      <label>Password <input name="password" type="password" autocomplete="new-password" required minlength="10"><small>At least 10 characters</small></label>
+      <label>Password again <input name="again" type="password" autocomplete="new-password" required></label>
+      <p class="error" role="alert"></p>
+      <button class="primary wide">Create login</button>
+    </form>
+  </section>
+
+  <section id="view-list" hidden>
+    <div class="head"><h1>Your posts</h1><button type="button" class="primary" id="new-post">+ New post</button></div>
+    <div id="posts"></div>
+    <details id="built-in"><summary></summary><p class="muted">These client result posts are part of the website code. You can view them here, but not edit them.</p><div></div></details>
+  </section>
+
+  <section id="view-account" class="box small" hidden>
+    <button type="button" class="back" data-go="list">‹ All posts</button>
+    <h1>Account</h1>
+    <p>Signed in as <strong id="account-user"></strong></p>
+    <form id="password-form">
+      <h2>Change password</h2>
+      <label>Current password <input name="current" type="password" autocomplete="current-password" required></label>
+      <label>New password <input name="password" type="password" autocomplete="new-password" required minlength="10"><small>At least 10 characters. Other devices will be signed out.</small></label>
+      <p class="error" role="alert"></p>
+      <button class="wide">Change password</button>
+    </form>
+    <button type="button" class="wide danger" id="logout">Sign out</button>
+  </section>
+
+  <section id="view-edit" hidden>
+    <button type="button" class="back" data-go="list">‹ All posts</button>
+    <p id="restored" class="notice" hidden>We brought back your unsaved changes. <button type="button" class="link" id="discard">Discard them</button></p>
+    <form id="post-form" class="editor">
+      <div class="col">
+        <label>Title <textarea name="title" rows="2" maxlength="160" placeholder="Example: Facebook ads for a gym in Ludhiana"></textarea></label>
+        <label>Description <textarea name="description" rows="3" maxlength="320" placeholder="1 or 2 lines about this post. Google shows this under the title."></textarea><small data-count="description"></small></label>
+        <div class="field">
+          <span class="label" id="body-label">Post</span>
+          <div class="toolbar" role="toolbar" aria-label="Text style">
+            <button type="button" data-block="h2">Heading</button>
+            <button type="button" data-block="h3">Small heading</button>
+            <button type="button" data-block="p">Text</button>
+            <button type="button" data-cmd="bold" aria-label="Bold"><b>B</b></button>
+            <button type="button" data-cmd="insertUnorderedList">• List</button>
+            <button type="button" data-cmd="insertOrderedList">1. List</button>
+            <button type="button" id="add-link">Link</button>
+            <button type="button" id="add-image">Photo</button>
+          </div>
+          <div id="body" class="body" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="body-label" data-placeholder="Write or paste your post here"></div>
+        </div>
+        <div class="field">
+          <span class="label">Questions and answers <em>optional</em></span>
+          <small>Questions your customers often ask. They show at the end of the post.</small>
+          <div id="faq"></div>
+          <button type="button" id="add-faq">+ Add a question</button>
+        </div>
+      </div>
+      <div class="col side">
+        <div class="field">
+          <span class="label">Main photo</span>
+          <img id="cover-img" alt="" hidden>
+          <div class="row"><button type="button" id="pick-cover">Choose photo</button><button type="button" id="remove-cover" hidden>Remove</button></div>
+          <label id="cover-alt" hidden>What is in the photo? <input name="coverAlt" maxlength="200"></label>
+        </div>
+        <label>Tags <input name="tags" placeholder="Facebook ads, Gym, Ludhiana"><small>Put a comma between tags. The first tag shows on top of the post.</small></label>
+        <label>Page link <input name="slug" autocapitalize="none" spellcheck="false" maxlength="80"><small id="slug-help"></small></label>
+        <label>Google title <em>optional</em> <input name="seoTitle" maxlength="120"><small data-count="seoTitle"></small></label>
+        <div class="field"><span class="label">How it looks on Google</span>
+          <div class="google"><span id="g-url"></span><strong id="g-title"></strong><p id="g-desc"></p></div></div>
+        <div class="field"><span class="label">Google checklist</span><ul id="checks"></ul></div>
+        <button type="button" class="danger" id="delete" hidden>Delete this post</button>
+      </div>
+      <input type="file" id="file" accept="image/*" hidden>
+    </form>
+    <div class="actions">
+      <p id="save-state" role="status"></p>
+      <div class="row"><button type="button" id="preview">Preview</button><button type="button" id="save-draft">Save draft</button><button type="button" class="primary" id="publish">Publish</button></div>
+    </div>
+  </section>
+</main>
+<dialog id="preview-box"><div class="row"><strong>Preview</strong><button type="button" id="close-preview">Close</button></div><iframe title="Post preview" sandbox=""></iframe></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="/blog-admin/admin.js?v=1"></script>
+</body>
+</html>

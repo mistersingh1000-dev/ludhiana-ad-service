@@ -70,11 +70,24 @@ ${main}
 `;
 }
 
-const CTA = `<div class="cta-box">
-  <h2>Want more enquiries for your business?</h2>
-  <p>We set up and manage Facebook &amp; Instagram ads. Your ad budget is separate and goes directly to Meta.</p>
-  <a class="btn-wa" href="${WA}">Contact us on WhatsApp</a><a class="btn-ghost" href="/packages.html">See ads setup &amp; pricing</a>
+// The closing pitch. A scheduled post picks one with `service`.
+const PITCHES = {
+  meta: ['Want more enquiries for your business?', 'We design, set up and manage Facebook, Instagram and WhatsApp ads', '/packages.html', 'See ads setup & pricing'],
+  google: ['Want calls from people searching on Google?', 'We set up and manage Google Ads', '/google-ads-agency-ludhiana.html', 'See our Google Ads service'],
+  youtube: ['Want to promote your business on YouTube?', 'We edit videos and run YouTube ads', '/youtube-ads-agency-ludhiana.html', 'See our YouTube ads service'],
+  website: ['Need a website for your business?', 'We build business websites, landing pages and online stores', '/website-development-ludhiana.html', 'See sample websites'],
+  app: ['Planning a mobile app?', 'We build Android and iPhone apps for bookings, orders and members', '/mobile-app-development-ludhiana.html', 'See our app service'],
+  maps: ['Want your business on Google Maps?', 'We create and improve Google Business Profiles', '/google-maps-listing-ludhiana.html', 'See our Google Maps service'],
+  social: ['Need help with your social media?', 'We handle posters, reel editing, page setup and paid promotion', '/social-media-management-ludhiana.html', 'See our social media service'],
+};
+const cta = (service) => {
+  const [heading, work, href, label] = PITCHES[service] || PITCHES.meta;
+  return `<div class="cta-box">
+  <h2>${esc(heading)}</h2>
+  <p>${esc(work)} for businesses in Ludhiana, across Punjab and all over India. Message us with what you need, and we will send you the details and a quotation.</p>
+  <a class="btn-wa" href="${WA}">Contact us on WhatsApp</a><a class="btn-ghost" href="${href}">${esc(label)}</a>
 </div>`;
+};
 
 /** Turns a post from the admin panel into the card shape used by the static posts. */
 export const asCard = (post) => ({
@@ -144,7 +157,7 @@ ${body}
 ${post.faq.length ? `<section class="faq"><h2>Frequently asked questions</h2>${post.faq
     .map(({ q, a }) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}</section>` : ''}
 ${post.tags.length ? `<ul class="post-tags">${post.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
-${CTA}
+${cta(post.service)}
 </div></div></article>
 ${others.length ? `<section class="related"><div class="wrap"><h2>More from our blog</h2><div class="cards">${others.slice(0, 3).map(card).join('')}</div></div></section>` : ''}
 </main>`,
@@ -176,7 +189,7 @@ export function renderIndex(cards) {
 </div></section>
 <main><div class="wrap blog-list">
 <div class="cards">${cards.map(card).join('\n')}</div>
-${CTA}
+${cta()}
 </div></main>`,
   });
 }

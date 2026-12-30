@@ -354,6 +354,7 @@ export default [
     seoTitle: 'Google Business Profile vs Facebook Ads for Local Shops',
     description: 'One is free and catches people who are searching. The other is paid and reaches people who are not. How local shops can use both, and which one to start with.',
     tags: ['Local business', 'Google'],
+    service: 'maps',
     body: `
 <p>We run Facebook ads, so you might expect us to say "ads first". For most local shops, our honest answer is: set up your free Google profile this week, then think about ads.</p>
 

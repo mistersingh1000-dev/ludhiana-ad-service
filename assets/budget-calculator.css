@@ -1,0 +1,33 @@
+/* Meta ad budget calculator (homepage and /facebook-ads-cost-india.html) */
+#budget-calculator{scroll-margin-top:80px}
+.bc{display:grid;grid-template-columns:1fr 1fr;margin:28px 0 0;background:#fff;color:#17141f;border:1px solid #ebe7f1;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(23,20,31,.08);font-size:16px;line-height:1.5;text-align:left}
+.bc *{box-sizing:border-box}
+.bc-form,.bc-result{padding:32px;min-width:0}
+.bc fieldset{border:0;margin:0 0 28px;padding:0;min-width:0}
+.bc legend{font-weight:700;font-size:17px;padding:0;margin:0 0 12px}
+.bc-options{display:flex;flex-wrap:wrap;gap:10px}
+.bc .bc-chip{position:relative;display:block;margin:0;cursor:pointer}
+.bc .bc-chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.bc .bc-chip span{display:block;min-height:46px;padding:10px 18px;border:1.5px solid #cfc8dc;border-radius:12px;font-weight:600;color:#17141f;white-space:nowrap}
+.bc .bc-chip input:checked+span{background:#7c3aed;border-color:#7c3aed;color:#fff}
+.bc .bc-chip input:focus-visible+span{outline:3px solid #f97316;outline-offset:2px}
+.bc .bc-custom{display:block;margin:14px 0 0;font-weight:600;font-size:15px;color:#17141f}
+.bc .bc-custom[hidden]{display:none}
+.bc .bc-custom input{display:block;width:100%;max-width:240px;margin-top:6px;padding:10px 14px;border:1.5px solid #8b849b;border-radius:12px;background:#fff;color:#17141f;font:inherit;font-size:18px;font-weight:700}
+.bc .bc-help,.bc .bc-note{margin:0;font-size:14px;color:#5f5a6e}
+.bc-result{background:#f8f6fb}
+.bc dl{margin:0}
+.bc-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid #e2dcec}
+.bc-row:first-child{padding-top:0}
+.bc dt{font-weight:600}
+.bc dt small{display:block;font-weight:400;font-size:14px;color:#5f5a6e}
+.bc dd{margin:0;font-weight:700;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bc-sub dd{color:#6d28d9}
+.bc-total{border-bottom:0;padding:18px 0}
+.bc-total dt{font-size:18px;font-weight:700}
+.bc-total dd{font-size:32px;font-weight:800;line-height:1.1}
+.bc .bc-wa{display:block;margin:4px 0 12px;padding:14px 18px;border-radius:12px;background:#25d366;color:#08341b;font-weight:700;text-align:center;text-decoration:none}
+.bc .bc-wa:focus-visible{outline:3px solid #7c3aed;outline-offset:2px}
+.bc .bc-note+.bc-wa{margin-top:14px}
+.bc .bc-empty{margin:0;font-weight:600}
+@media(max-width:860px){.bc{grid-template-columns:1fr}.bc-form,.bc-result{padding:22px 18px}.bc fieldset{margin-bottom:24px}}

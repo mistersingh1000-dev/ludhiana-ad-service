@@ -116,3 +116,12 @@ tr.total td{font-weight:700;background:#fcfbfe}
 @media (max-width:600px){.bar{grid-template-columns:1fr 70px;gap:6px 10px}.bar-t{grid-column:1 / -1;grid-row:2}.bar-l{grid-row:1}}
 .table-scroll table:not(:has(thead)){min-width:0}
 .table-scroll table:not(:has(thead)) td:first-child{color:var(--las-muted);width:42%}
+
+/* budget calculator on /facebook-ads-cost-india.html */
+.calc input[type=number]{font:inherit;font-size:20px;font-weight:700;width:100%;max-width:220px;padding:10px 14px;border:1px solid var(--las-muted);border-radius:12px;margin-top:6px}
+#calc-out{font-weight:600}
+@media (max-width:600px){
+  .landing table{min-width:0;font-size:14px}
+  .landing th,.landing td{padding:10px 8px}
+  .landing th{font-size:11px;letter-spacing:0}
+}

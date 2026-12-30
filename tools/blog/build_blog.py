@@ -59,7 +59,8 @@ def head(title, desc, url, extra_ld, og_type="article"):
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {FONTS}
-<link rel="stylesheet" href="/assets/blog.css?v=20261215">
+<link rel="stylesheet" href="/assets/blog.css?v=20261230">
+<script src="/assets/visits.js" defer></script>
 {''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in extra_ld)}
 </head>
 <body>
@@ -73,6 +74,7 @@ def head(title, desc, url, extra_ld, og_type="article"):
 
 FOOT = f"""<footer class="blog-foot"><div class="wrap">
   <div><a href="/">Home</a> · <a href="/blog/">Blog</a> · <a href="/packages.html">Ads Setup &amp; Pricing</a> · <a href="/results.html">Campaign Results</a> · <a href="/terms.html">Terms &amp; Conditions</a> · <a href="/refund-policy.html">Refund Policy</a> · <a href="/privacy-policy.html">Privacy Policy</a></div>
+  <div><a href="/facebook-ads-agency-ludhiana.html">Facebook Ads in Ludhiana</a> · <a href="/facebook-ads-cost-india.html">Facebook Ads Cost</a> · <a href="/click-to-whatsapp-ads.html">WhatsApp Ads</a> · <a href="/facebook-ads-for-insurance-agents.html">Ads for Insurance Agents</a></div>
   <div>Facebook &amp; Instagram ads for businesses across India, from Ludhiana, Punjab · © 2026 LAS Media Ads Agency · <a href="{WA}">WhatsApp</a></div>
 </div></footer>
 </body>
@@ -152,9 +154,10 @@ def build_post(p, others):
     chart = '<figure class="chart"><figcaption>' + e(ctitle) + '</figcaption>' + "".join(
         f'<div class="bar"><span class="bar-l">{e(l)}</span><span class="bar-t"><i style="width:{max(3, v / mx * 100):.1f}%"></i></span><b>{fmt(v)}</b></div>'
         for l, v in rows) + '</figure>'
+    insurance = '<li><a href="/facebook-ads-for-insurance-agents.html">Facebook ads for insurance agents</a></li>' if p["tag"].startswith("Insurance") else ""
     service = f'''<div class="svc-box"><h2>Need this for your business?</h2>
 <p>LAS Media Ads Agency runs {e(p["service"][0].lower() + p["service"][1:])}. We set up the ad account, design the posters, run the campaigns and send you the results on WhatsApp.</p>
-<ul><li><a href="/packages.html">Ads setup &amp; pricing</a></li><li><a href="/results.html">See all our campaign results</a></li><li><a href="/#meta-management-section">How we manage your Meta ads</a></li></ul></div>'''
+<ul><li><a href="/packages.html">Ads setup &amp; pricing</a></li><li><a href="/facebook-ads-cost-india.html">What Facebook ads cost in India</a></li>{insurance}<li><a href="/results.html">See all our campaign results</a></li><li><a href="/#meta-management-section">How we manage your Meta ads</a></li></ul></div>'''
     out = head(p["title"], p["description"], url, [article_ld, crumbs_ld] + faq_ld(p))
     out += f"""<section class="blog-hero"><div class="wrap"><div class="narrow" style="margin:0">
   <div class="crumbs"><a href="/">Home</a> › <a href="/blog/">Blog</a> › Case study</div>

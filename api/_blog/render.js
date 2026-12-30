@@ -50,6 +50,7 @@ ${index ? `<link rel="canonical" href="${esc(url)}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="/assets/blog.css?v=20261225">
 <link rel="stylesheet" href="/assets/blog-post.css?v=20261225">
+<script src="/assets/visits.js" defer></script>
 ${schema.map(ld).join('\n')}
 </head>
 <body>
@@ -61,6 +62,7 @@ ${schema.map(ld).join('\n')}
 ${main}
 <footer class="blog-foot"><div class="wrap">
   <div><a href="/">Home</a> · <a href="/blog/">Blog</a> · <a href="/packages.html">Ads Setup &amp; Pricing</a> · <a href="/results.html">Campaign Results</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms &amp; Conditions</a> · <a href="/refund-policy.html">Refund Policy</a></div>
+  <div><a href="/facebook-ads-agency-ludhiana.html">Facebook Ads in Ludhiana</a> · <a href="/facebook-ads-cost-india.html">Facebook Ads Cost</a> · <a href="/click-to-whatsapp-ads.html">WhatsApp Ads</a> · <a href="/facebook-ads-for-insurance-agents.html">Ads for Insurance Agents</a></div>
   <div>Facebook &amp; Instagram ads for businesses across India, from Ludhiana, Punjab · © ${BRAND} · <a href="${WA}">WhatsApp</a></div>
 </div></footer>
 </body>

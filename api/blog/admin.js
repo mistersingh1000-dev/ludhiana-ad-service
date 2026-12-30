@@ -4,6 +4,7 @@ import { dangerouslyDeleteByTag } from '@vercel/functions';
 import * as auth from '../_blog/auth.js';
 import { cleanPost, PostError } from '../_blog/post.js';
 import { renderPost } from '../_blog/render.js';
+import { allScheduled, goesLiveAt } from '../_blog/scheduled.js';
 import { staticPosts } from '../_blog/static_posts.js';
 import { ConflictError, readIndex, readJson, remove, updateIndex, write, writeJson } from '../_blog/store.js';
 
@@ -44,7 +45,7 @@ async function save(input) {
   // Google and shared links point at the address, so it is fixed once live.
   if (old?.date) post.slug = old.slug;
 
-  if (staticPosts().some((p) => p.slug === post.slug)) {
+  if ([...staticPosts(), ...allScheduled()].some((p) => p.slug === post.slug)) {
     throw new HttpError(409, 'Another post already uses this page link. Please change it.');
   }
   const day = today();
@@ -84,7 +85,11 @@ async function upload(base64) {
 }
 
 const actions = {
-  list: async () => ({ posts: await readIndex(), builtIn: staticPosts() }),
+  list: async () => ({
+    posts: await readIndex(),
+    builtIn: staticPosts(),
+    scheduled: allScheduled().map(({ slug, title, date }) => ({ slug, title, date, live: goesLiveAt(date) <= Date.now() })),
+  }),
   get: async ({ id }) => ({ post: await loadPost(id) }),
   save: async ({ post }) => ({ post: await save(post ?? {}) }),
   preview: async ({ post }) => ({

@@ -71,7 +71,7 @@ ${main}
 }
 
 const CTA = `<div class="cta-box">
-  <h2>Want results like this for your business?</h2>
+  <h2>Want more enquiries for your business?</h2>
   <p>We set up and manage Facebook &amp; Instagram ads. Your ad budget is separate and goes directly to Meta.</p>
   <a class="btn-wa" href="${WA}">Contact us on WhatsApp</a><a class="btn-ghost" href="/packages.html">See ads setup &amp; pricing</a>
 </div>`;

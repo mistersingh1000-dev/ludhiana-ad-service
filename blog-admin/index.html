@@ -48,6 +48,7 @@
   <section id="view-list" hidden>
     <div class="head"><h1>Your posts</h1><button type="button" class="primary" id="new-post">+ New post</button></div>
     <div id="posts"></div>
+    <details id="scheduled"><summary></summary><p class="muted">One post goes live every day at 9 am. These posts are part of the website code, so you cannot edit them here.</p><div></div></details>
     <details id="built-in"><summary></summary><p class="muted">These client result posts are part of the website code. You can view them here, but not edit them.</p><div></div></details>
   </section>
 
@@ -118,6 +119,6 @@
 </main>
 <dialog id="preview-box"><div class="row"><strong>Preview</strong><button type="button" id="close-preview">Close</button></div><iframe title="Post preview" sandbox=""></iframe></dialog>
 <div id="toast" role="status" hidden></div>
-<script type="module" src="/blog-admin/admin.js?v=1"></script>
+<script type="module" src="/blog-admin/admin.js?v=2"></script>
 </body>
 </html>

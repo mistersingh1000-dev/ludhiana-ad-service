@@ -70,9 +70,6 @@
           : 'No days after the first 7', inr(r.fee)) +
         row('Our total charges', 'Setup + 20% fee', inr(r.charges), 'bc-sub') +
         row('Total cost', 'Ad budget + our charges', inr(r.total), 'bc-total') + '</dl>' +
-        (root.hasAttribute('data-enquiries')
-          ? '<p class="bc-note">At our past average of ₹27.30 per chat, ' + inr(r.budget) + ' of ads would bring about ' +
-            Math.round(r.budget / 27.3).toLocaleString('en-IN') + ' WhatsApp enquiries. This is not a promise.</p>' : '') +
         '<a class="bc-wa" target="_blank" rel="noopener" href="https://wa.me/' + WHATSAPP + '?text=' +
         encodeURIComponent(text) + '">Start this plan on WhatsApp</a>' +
         '<p class="bc-note">Taxes charged by Meta are not included.</p>';

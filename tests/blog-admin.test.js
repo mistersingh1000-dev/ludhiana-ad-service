@@ -9,6 +9,7 @@ process.env.BLOG_LOCAL_DIR = dir;
 process.env.BLOG_SETUP_CODE = 'test-setup-code-123456';
 const { server } = await import('../tools/blog/dev_server.js');
 const { cleanBody, slugify } = await import('../api/_blog/post.js');
+const { allScheduled, goesLiveAt } = await import('../api/_blog/scheduled.js');
 
 let base;
 let cookie = '';
@@ -148,6 +149,53 @@ test('the index still lists the static posts', async () => {
   const list = JSON.parse(await readFile('blog/posts.json', 'utf8'));
   const { text } = await page('/blog/');
   for (const p of list) assert.ok(text.includes(`/blog/${p.slug}.html`), p.slug);
+});
+
+test('scheduled posts are complete, one per day, and link only to live pages', async () => {
+  const posts = allScheduled();
+  const builtIn = JSON.parse(await readFile('blog/posts.json', 'utf8'));
+  const slugs = new Set(builtIn.map((p) => p.slug));
+  posts.forEach((p, i) => {
+    if (i) assert.equal(goesLiveAt(p.date) - goesLiveAt(posts[i - 1].date), 86400000, p.slug);
+    assert.equal(p.slug, slugify(p.slug));
+    assert.ok(!slugs.has(p.slug), `${p.slug} is used twice`);
+    slugs.add(p.slug);
+    assert.ok(p.title && p.seoTitle.length <= 70 && p.description.length <= 175, `${p.slug}: ${p.seoTitle.length}, ${p.description.length}`);
+    assert.ok(p.tags.length && p.faq.length);
+    // Also proves that every tag is closed and allowed.
+    const flat = (html) => html.replace(/\s+/g, '').replace(/&quot;/g, '"').replace(/rel="noopener"target="_blank"/g, '');
+    assert.equal(flat(cleanBody(p.body)), flat(p.body), p.slug);
+  });
+  for (const p of posts) {
+    for (const [, href] of p.body.matchAll(/href="(\/[^"]*)"/g)) {
+      const linked = posts.find((o) => href === `/blog/${o.slug}.html`);
+      if (linked) assert.ok(linked.date < p.date, `${p.slug} links to ${href} too early`);
+      else await readFile(`.${href}`);
+    }
+  }
+});
+
+test('a scheduled post appears at 9 am India time and not before', async (t) => {
+  const [first, second] = allScheduled();
+  const url = `/blog/${second.slug}.html`;
+  let now = goesLiveAt(second.date) - 1000;
+  t.mock.method(Date, 'now', () => now);
+  assert.equal((await page(url)).status, 404);
+  for (const view of ['/blog/', '/blog/sitemap.xml']) {
+    const { text } = await page(view);
+    assert.ok(text.includes(first.slug) && !text.includes(second.slug), view);
+  }
+  now += 1000;
+  const shown = await page(url);
+  assert.equal(shown.status, 200);
+  assert.ok(shown.text.includes(`"datePublished":"${second.date}"`));
+  for (const view of ['/blog/', '/blog/sitemap.xml']) assert.ok((await page(view)).text.includes(second.slug), view);
+});
+
+test('the admin panel lists scheduled posts and protects their links', async () => {
+  const { scheduled } = await api('list');
+  assert.equal(scheduled.length, allScheduled().length);
+  assert.equal((await api('save', { post: sample({ slug: scheduled.at(-1).slug }) })).status, 409);
 });
 
 test('changing the password signs out old sessions, and guessing is limited', async () => {

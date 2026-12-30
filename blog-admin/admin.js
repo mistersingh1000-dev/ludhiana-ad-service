@@ -142,7 +142,7 @@ const niceDate = (d) => new Date(`${d}T00:00:00`).toLocaleDateString('en-GB', { 
 const viewLink = (slug) => el('a', { href: postLink(slug), target: '_blank', rel: 'noopener', textContent: 'View' });
 
 async function openList() {
-  const { posts, builtIn } = await api('list');
+  const { posts, builtIn, scheduled } = await api('list');
   $('#posts').replaceChildren(...posts.map((p) => {
     const live = p.status === 'published';
     const edit = el('button', { type: 'button', textContent: 'Edit' });
@@ -163,6 +163,14 @@ async function openList() {
   $('#built-in div').replaceChildren(...builtIn.map((p) => el('div', { className: 'post' },
     el('div', {}, el('b', { textContent: p.h1 }), el('span', { textContent: niceDate(p.date) })),
     el('div', { className: 'row' }, viewLink(p.slug)))));
+  const waiting = scheduled.filter((p) => !p.live).length;
+  $('#scheduled').hidden = !scheduled.length;
+  $('#scheduled summary').textContent = `Daily posts (${scheduled.length - waiting} live, ${waiting} coming)`;
+  $('#scheduled div').replaceChildren(...scheduled.map((p) => el('div', { className: 'post' },
+    el('div', {}, el('b', { textContent: p.title }),
+      el('span', { className: p.live ? 'live' : '', textContent: p.live ? 'Published' : 'Goes live' }),
+      el('span', { textContent: ` · ${niceDate(p.date)}${p.live ? '' : ', 9 am'}` })),
+    ...(p.live ? [el('div', { className: 'row' }, viewLink(p.slug))] : []))));
   show('list');
 }
 

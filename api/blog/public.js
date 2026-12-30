@@ -3,6 +3,7 @@
 import { read, readIndex, readJson } from '../_blog/store.js';
 import { MEDIA_PATH } from '../_blog/post.js';
 import { asCard, renderIndex, renderNotFound, renderPost, renderSitemap } from '../_blog/render.js';
+import { liveScheduled } from '../_blog/scheduled.js';
 import { staticPosts } from '../_blog/static_posts.js';
 
 const TYPES = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
@@ -33,20 +34,31 @@ export default async function handler(req, res) {
       return send(res, 200, TYPES[file.split('.').pop()], found.data, 'public, max-age=31536000, immutable');
     }
 
-    const published = (await readIndex()).filter((p) => p.status === 'published');
+    const scheduled = liveScheduled();
+    const planned = scheduled.find((p) => p.slug === slug);
+    // A scheduled post does not need storage, so it opens even if storage is down.
+    const written = await readIndex().catch((err) => {
+      if (!planned) throw err;
+      console.error('blog storage failed', err);
+      return [];
+    });
+    const published = [...written.filter((p) => p.status === 'published'), ...scheduled];
     if (view === 'sitemap') return send(res, 200, 'application/xml; charset=utf-8', renderSitemap(published));
 
     const cards = [...published.map(asCard), ...staticPosts()].sort(byDate);
     if (view === 'index') return send(res, 200, html, renderIndex(cards));
 
     const meta = published.find((p) => p.slug === slug);
-    const post = meta && (await readJson(`posts/${meta.id}.json`))?.value;
+    const post = planned || (meta && (await readJson(`posts/${meta.id}.json`))?.value);
     if (!post) return send(res, 404, html, renderNotFound());
     return send(res, 200, html, renderPost(post, cards.filter((c) => c.slug !== slug)));
   } catch (err) {
     console.error('blog page failed', err);
-    // The static case studies must stay reachable even if storage is down.
-    if (view === 'index') return send(res, 200, html, renderIndex(staticPosts().sort(byDate)), 'no-store');
+    // Posts from the repo must stay reachable even if storage is down.
+    if (view === 'index') {
+      const cards = [...liveScheduled().map(asCard), ...staticPosts()].sort(byDate);
+      return send(res, 200, html, renderIndex(cards), 'no-store');
+    }
     return send(res, 503, 'text/plain; charset=utf-8', 'The blog is not available right now. Please try again soon.', 'no-store');
   }
 }

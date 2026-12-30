@@ -110,26 +110,9 @@ PAGES = [
 </tbody></table></div>
 
 <h2>Work out your own budget</h2>
-<div class="svc-box calc">
-<p><label for="budget"><strong>Your ad budget (₹)</strong></label><br>
-<input id="budget" type="number" inputmode="numeric" min="500" step="500" value="2000"></p>
-<p><label><input id="newcust" type="checkbox" checked> This is my first budget with LAS Media Ads Agency</label></p>
-<p id="calc-out" aria-live="polite">A ₹2,000 first budget + ₹1,000 setup = ₹3,000 in total. At our average of ₹27.30 per chat, that budget would bring about 73 WhatsApp enquiries.</p>
-<p class="note">This is simple arithmetic on our past average, not a promise. Taxes charged by Meta are not included.</p>
-</div>
-<script>
-(function(){
-  var b=document.getElementById('budget'),n=document.getElementById('newcust'),o=document.getElementById('calc-out');
-  function inr(x){return '₹'+Math.round(x).toLocaleString('en-IN')}
-  function run(){
-    var v=Number(b.value);
-    if(!(v>0)){o.textContent='Enter your ad budget to see the total.';return}
-    var fee=n.checked?Math.max(0,v-5000)*0.2:v*0.2, setup=n.checked?1000:0;
-    o.textContent='A '+inr(v)+(n.checked?' first':'')+' budget'+(setup?' + '+inr(setup)+' setup':'')+(fee?' + '+inr(fee)+' management fee':'')+' = '+inr(v+setup+fee)+' in total. At our average of ₹27.30 per chat, that budget would bring about '+Math.round(v/27.3)+' WhatsApp enquiries.';
-  }
-  b.addEventListener('input',run);n.addEventListener('change',run);
-})();
-</script>
+<link rel="stylesheet" href="/assets/budget-calculator.css?v=20261230">
+<div id="budget-calculator" data-budget-calculator data-enquiries><p>Setup is ₹1,000 and covers the first 7 days. After that, our fee is 20% of the ad budget for the remaining days. Example: 15 days at ₹150 per day costs ₹3,490 in total.</p></div>
+<script src="/assets/budget-calculator.js?v=20261230" defer></script>
 
 <h2>What makes an ad cheaper or costlier</h2>
 <ul>

@@ -62,7 +62,7 @@ ${schema.map(ld).join('\n')}
 ${main}
 <footer class="blog-foot"><div class="wrap">
   <div><a href="/">Home</a> · <a href="/blog/">Blog</a> · <a href="/packages.html">Ads Setup &amp; Pricing</a> · <a href="/results.html">Campaign Results</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms &amp; Conditions</a> · <a href="/refund-policy.html">Refund Policy</a></div>
-  <div><a href="/facebook-ads-agency-ludhiana.html">Facebook Ads in Ludhiana</a> · <a href="/facebook-ads-cost-india.html">Facebook Ads Cost</a> · <a href="/click-to-whatsapp-ads.html">WhatsApp Ads</a> · <a href="/facebook-ads-for-insurance-agents.html">Ads for Insurance Agents</a></div>
+  <div><a href="/facebook-ads-agency-ludhiana.html">Facebook Ads in Ludhiana</a> · <a href="/google-ads-agency-ludhiana.html">Google Ads</a> · <a href="/youtube-ads-agency-ludhiana.html">YouTube Ads</a> · <a href="/google-maps-listing-ludhiana.html">Google Maps Listing</a> · <a href="/website-development-ludhiana.html">Website Development</a> · <a href="/mobile-app-development-ludhiana.html">Mobile Apps</a> · <a href="/social-media-management-ludhiana.html">Social Media Management</a> · <a href="/facebook-ads-cost-india.html">Facebook Ads Cost</a> · <a href="/click-to-whatsapp-ads.html">WhatsApp Ads</a> · <a href="/facebook-ads-for-insurance-agents.html">Ads for Insurance Agents</a></div>
   <div>Facebook &amp; Instagram ads for businesses across India, from Ludhiana, Punjab · © ${BRAND} · <a href="${WA}">WhatsApp</a></div>
 </div></footer>
 </body>

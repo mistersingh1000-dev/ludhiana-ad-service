@@ -5,6 +5,7 @@ Content lives in tools/blog/pages.py. Shares the header, footer and cards with
 build_blog.py. Also keeps these pages in sitemap.xml.
 """
 import re
+from urllib.parse import quote
 
 from build_blog import AUTHOR, FOOT, PUBLISHER, SITE, card, cta, e, faq_ld, head
 from pages import DATE, PAGES
@@ -47,7 +48,14 @@ def build(p):
         for v, l, s in p["stats"])
     faq = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in p["faq"])
     more = "".join(f'<li><a href="/{o["slug"]}.html">{e(o["crumb"])}</a></li>' for o in PAGES if o is not p)
-    related = "".join(card(BY_SLUG[s]) for s in p["related"])
+    related = note = ""
+    if p.get("related"):
+        cards = "".join(card(BY_SLUG[s]) for s in p["related"])
+        related = f'<section class="related"><div class="wrap"><h2>Client results</h2><div class="cards">{cards}</div></div></section>'
+        note = '<p class="note">Client numbers are from Meta Ads Manager. Results depend on the offer, location, ad and budget, so we never promise fixed numbers.</p>'
+    box = cta()
+    if p.get("cta"):
+        box = cta(*p["cta"], link="https://wa.me/917009732517?text=" + quote(p["ask"], safe=""), pricing=False)
     og = "article" if p.get("article") else "website"
     return head(p["title"], p["description"], url, schema(p, url), og) + f"""<section class="blog-hero"><div class="wrap"><div class="narrow" style="margin:0">
   <div class="crumbs"><a href="/">Home</a> › {e(p['crumb'])}</div>
@@ -60,11 +68,11 @@ def build(p):
 <article class="landing"><div class="wrap"><div class="narrow">
 {p['body'].strip()}
 <section class="faq"><h2>Frequently asked questions</h2>{faq}</section>
-<div class="svc-box"><h2>More guides</h2><ul>{more}</ul></div>
-<p class="note">Client numbers are from Meta Ads Manager. Results depend on the offer, location, ad and budget, so we never promise fixed numbers.</p>
-{cta()}
+<div class="svc-box"><h2>Our services and guides</h2><ul>{more}</ul></div>
+{note}
+{box}
 </div></div></article>
-<section class="related"><div class="wrap"><h2>Client results</h2><div class="cards">{related}</div></div></section>
+{related}
 </main>
 """ + FOOT
 

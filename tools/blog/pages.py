@@ -1,7 +1,8 @@
 # Search landing pages, built by tools/blog/build_pages.py.
 # Client numbers come from tools/blog/posts.py (Meta Ads Manager) and from
 # assets/campaign-results.json. Do not add a number that is not in one of them.
-# Prices must match packages.html.
+# Prices must match packages.html. Optional keys: "ask" (WhatsApp message),
+# "cta" (heading, text) and "related" (case study slugs).
 
 DATE = "2026-12-30"
 
@@ -275,5 +276,400 @@ PAGES = [
              "No. The free WhatsApp Business app is enough for most small businesses. The API helps when several people need to answer the same number."),
         ],
         "related": ["pvc-interior-instagram-reels-ads-case-study", "small-budget-facebook-ads-whatsapp-enquiries", "nutrition-center-facebook-ads-case-study"],
+    },
+]
+
+LUDHIANA = {"@type": "City", "name": "Ludhiana"}
+
+QUOTE = """
+<h2>Get a quotation</h2>
+<p>We work with businesses in <strong>Ludhiana, across Punjab and all over India</strong>. Message us on WhatsApp with what you need, your area and your budget. We will send you the details and a price before any work starts.</p>
+"""
+
+PAGES += [
+    {
+        "slug": "google-ads-agency-ludhiana",
+        "crumb": "Google Ads agency in Ludhiana",
+        "service": "Google Ads setup and management",
+        "area": LUDHIANA,
+        "ask": "Hi LAS Media Ads Agency, I want to run Google Ads for my business.",
+        "cta": ("Want your business to show on Google?", "Send us your business type, your area and a monthly budget. We will tell you if Google Ads suits you."),
+        "eyebrow": "Google Ads · Ludhiana",
+        "title": "Google Ads Agency in Ludhiana | Search, Call & Maps Ads",
+        "h1": "Google Ads agency in Ludhiana",
+        "description": "Google Ads setup and management in Ludhiana. Show up when people search for your service and get calls, WhatsApp messages and website enquiries.",
+        "lead": "Reach people at the moment they search for what you sell, such as \"AC repair near me\" or \"dentist in Ludhiana\", and turn that search into a call.",
+        "stats": [
+            ("Search", "People already looking", "They type what they need"),
+            ("Calls", "Straight from the ad", "Useful for urgent services"),
+            ("Your limit", "You set the daily budget", "Change or pause it any time"),
+        ],
+        "body": """
+<h2>Google Ads or Facebook ads: which one do you need?</h2>
+<div class="table-scroll"><table>
+<thead><tr><th></th><th>Google Search ads</th><th>Facebook and Instagram ads</th></tr></thead>
+<tbody>
+<tr><td>Who sees it</td><td>People searching for your service now</td><td>People who match your customer, even if they are not searching</td></tr>
+<tr><td>Best for</td><td>Repairs, doctors, lawyers, movers, B2B suppliers</td><td>Boutiques, food, gyms, offers, new products</td></tr>
+<tr><td>What you need</td><td>A clear service and a page or phone number</td><td>A good poster or reel</td></tr>
+<tr><td>You usually pay for</td><td>Clicks</td><td>Impressions, chats or leads</td></tr>
+</tbody></table></div>
+<p>If people already search for your service, start with Google. If they need to see your product first, start with <a href="/facebook-ads-agency-ludhiana.html">Facebook and Instagram ads</a>.</p>
+
+<h2>What we set up</h2>
+<ul>
+<li><strong>Keywords:</strong> the searches that show someone wants to buy, in English, Hindi and Punjabi where people use them.</li>
+<li><strong>Negative keywords:</strong> words such as "free", "job" or "course" that bring the wrong clicks.</li>
+<li><strong>Ads and call button:</strong> clear text with your area, service and phone number.</li>
+<li><strong>Location:</strong> Ludhiana, selected areas around you, Punjab or all of India.</li>
+<li><strong>Conversion tracking:</strong> so you know which keyword brought a call or a form, not only a click.</li>
+</ul>
+
+<h2>Where small budgets get wasted</h2>
+<ul>
+<li>Using broad keywords. A furniture maker does not want clicks from people searching for "furniture design photos".</li>
+<li>Sending every click to the homepage instead of a page about that one service.</li>
+<li>Running ads at hours when nobody picks up the phone.</li>
+<li>Including people who are only "interested in" Ludhiana when you can serve only people who are in the city.</li>
+</ul>
+""" + QUOTE + """
+<p>The ad budget is separate from our fee and is paid to Google.</p>
+""",
+        "faq": [
+            ("How much budget do I need for Google Ads in Ludhiana?",
+             "It depends on what a click costs for your keywords. We check the estimates in Google's Keyword Planner for your service first and then suggest a daily budget."),
+            ("Do I need a website for Google Ads?",
+             "For most Search campaigns, yes. A simple one-page website with your service, area, phone number and WhatsApp button is enough. We can build it."),
+            ("Can you guarantee the first position on Google?",
+             "No. Position depends on the auction, your bid and the quality of the ad and page. Nobody can promise a fixed position."),
+        ],
+    },
+    {
+        "slug": "youtube-ads-agency-ludhiana",
+        "crumb": "YouTube ads agency in Ludhiana",
+        "service": "YouTube ads setup and management",
+        "area": LUDHIANA,
+        "ask": "Hi LAS Media Ads Agency, I want to run YouTube ads.",
+        "cta": ("Want to promote your business on YouTube?", "Send us your video, or tell us what you sell. We will suggest the right format and budget."),
+        "eyebrow": "YouTube ads · Ludhiana",
+        "title": "YouTube Ads Agency in Ludhiana | Video & Shorts Promotion",
+        "h1": "YouTube ads agency in Ludhiana",
+        "description": "Promote your business or channel on YouTube with skippable, in-feed and Shorts ads. Video editing, targeting and campaign setup from Ludhiana.",
+        "lead": "Show your video to people in your city, in the language they watch, before the videos they already like. We can edit the video too.",
+        "stats": [
+            ("30 sec", "Before a skippable view counts", "Or the full video, if it is shorter"),
+            ("5 sec", "To win attention", "Then the viewer can skip"),
+            ("1 team", "Editing and ads together", "Shoot on your phone, send it to us"),
+        ],
+        "body": """
+<h2>YouTube ad formats in simple words</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>Format</th><th>Where it shows</th><th>When you pay (view-based bidding)</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><td>Skippable in-stream</td><td>Before or during a video</td><td>After 30 seconds, the full video if shorter, or a click</td><td>Explaining a service or offer</td></tr>
+<tr><td>In-feed</td><td>In search results and next to videos</td><td>When someone clicks to watch. In some campaigns, after 10 seconds of autoplay</td><td>Growing a channel, demos</td></tr>
+<tr><td>Shorts</td><td>Between Shorts</td><td>After 10 seconds, the full video if shorter, or a tap or like</td><td>Quick vertical videos</td></tr>
+<tr><td>Bumper (6 seconds)</td><td>Before a video, cannot be skipped</td><td>Per impression</td><td>Making your name familiar</td></tr>
+</tbody></table></div>
+<p class="note">Source: <a href="https://support.google.com/google-ads/answer/2375464" rel="noopener">Google Ads Help</a>, checked in December 2026. With other bidding types you pay per impression.</p>
+
+<h2>What to say in the first five seconds</h2>
+<p>Name the customer and the problem before your logo. "Looking for a PVC ceiling in Ludhiana?" keeps the right person watching. "Welcome to our company" gives everyone a reason to skip.</p>
+<p>After that, show the work, say the price or offer, and end with one action: call, WhatsApp or visit.</p>
+
+<h2>What we do</h2>
+<ul>
+<li>Edit your phone footage with cuts, music and subtitles</li>
+<li>Make a vertical version for Shorts</li>
+<li>Choose the area, language, age group and topics</li>
+<li>Set up the campaign and link it to your YouTube channel</li>
+<li>Report views, clicks and what each one cost</li>
+</ul>
+
+<h2>Ads for views and subscribers</h2>
+<p>YouTube ads can bring real viewers to a channel. We do not sell bot views or fake subscribers, because YouTube removes them and they never buy anything.</p>
+""" + QUOTE + """
+<p>The ad budget is separate from our fee and is paid to Google.</p>
+""",
+        "faq": [
+            ("Can a small local business use YouTube ads?",
+             "Yes. You can limit the ad to your city and set a small daily budget. It works best when you have a short, clear video."),
+            ("Do I need a professional video?",
+             "No. A clear phone video with good light and sound is enough. We can edit it and add subtitles."),
+            ("Do YouTube ads increase subscribers?",
+             "They can, but the number is not guaranteed. People subscribe when they like the videos on the channel."),
+        ],
+    },
+    {
+        "slug": "website-development-ludhiana",
+        "crumb": "Website development in Ludhiana",
+        "service": "Website design and development",
+        "area": LUDHIANA,
+        "ask": "Hi LAS Media Ads Agency, I need a website.",
+        "cta": ("Need a website for your business?", "Tell us what you do and send one website you like. We will share a price before we start."),
+        "eyebrow": "Websites · Ludhiana",
+        "title": "Website Development in Ludhiana | Business & Online Store",
+        "h1": "Website development in Ludhiana for small businesses",
+        "description": "Business websites, landing pages and online stores made in Ludhiana. Mobile friendly, with WhatsApp and call buttons. Open our live demos first.",
+        "lead": "A website that loads quickly on a phone, shows your work and makes it easy to call or WhatsApp you. Look at our live demos before you decide.",
+        "stats": [
+            ("Live demos", "See the work first", "School, hotel, factory, store and more"),
+            ("Phone first", "Made for small screens", "With call and WhatsApp buttons"),
+            ("Price first", "Quote before work starts", "Based on the pages you need"),
+        ],
+        "body": """
+<h2>See websites we have built</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>Type</th><th>Live demo</th></tr></thead>
+<tbody>
+<tr><td>School website</td><td><a href="https://schoolsite-99advtnew.vercel.app/" target="_blank" rel="noopener">Open the demo</a></td></tr>
+<tr><td>Hotel and restaurant</td><td><a href="https://hotel-annapurna-restaurant-site.vercel.app/" target="_blank" rel="noopener">Open the demo</a></td></tr>
+<tr><td>Manufacturing company</td><td><a href="https://manufacturing-website-demo-eta.vercel.app/" target="_blank" rel="noopener">Open the demo</a></td></tr>
+<tr><td>Online store for tools</td><td><a href="https://ecommerce-manufacturing-tools.vercel.app/" target="_blank" rel="noopener">Open the demo</a></td></tr>
+<tr><td>MLM website with member and admin panel</td><td><a href="https://mlm.lasmediaagency.online" target="_blank" rel="noopener">Open the demo</a></td></tr>
+</tbody></table></div>
+<p>More are in the <a href="/#website-portfolio">demo section on our homepage</a>. Any of these designs can be changed for your business.</p>
+
+<h2>Which type of website do you need?</h2>
+<ul>
+<li><strong>One-page website:</strong> for a shop, clinic or service that needs a phone number, photos, timing and location in one place.</li>
+<li><strong>Business website:</strong> for a company with several services or products. Each service gets its own page, which also helps people find it on Google.</li>
+<li><strong>Landing page:</strong> one page for one offer, used with ads.</li>
+<li><strong>Online store:</strong> product pages, cart, payments and orders.</li>
+</ul>
+
+<h2>What a website does for a local business</h2>
+<ul>
+<li><strong>Answers questions at any hour.</strong> Price range, timing, location and photos are there when your shop is closed.</li>
+<li><strong>Brings people from Google.</strong> A page about one service in one city can show up when someone searches for it.</li>
+<li><strong>Builds trust.</strong> New customers often check a business online before they call.</li>
+<li><strong>Makes ads work harder.</strong> A click lands on a page about your offer, with a WhatsApp button.</li>
+</ul>
+
+<h2>Website prices in the Indian market</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>Type</th><th>Typical market price</th></tr></thead>
+<tbody>
+<tr><td>Basic website, 1 to 5 pages</td><td>₹5,000 to ₹50,000</td></tr>
+<tr><td>Small business website, 5 to 15 pages</td><td>₹10,000 to ₹80,000</td></tr>
+<tr><td>Online store by a freelancer</td><td>₹25,000 to ₹1,00,000</td></tr>
+<tr><td>Online store by an agency</td><td>₹1,50,000 to ₹4,00,000 or more</td></tr>
+<tr><td>Domain renewal, per year</td><td>₹500 to ₹1,500</td></tr>
+<tr><td>Shared hosting, per year</td><td>₹2,000 to ₹5,000</td></tr>
+</tbody></table></div>
+<p class="note">Market prices: <a href="https://www.hostinger.com/in/tutorials/website-cost" rel="noopener nofollow">Hostinger India</a>, checked in December 2026. These are not our prices; ask us for a quotation for your project.</p>
+
+<h2>What decides the price</h2>
+<ul>
+<li>Number of pages and products</li>
+<li>Whether you have photos and text ready</li>
+<li>Extras such as online payment, booking, login or an admin panel</li>
+<li>Domain and hosting, which are renewed and paid separately</li>
+</ul>
+
+<h2>Keep these in your own name</h2>
+<p>Whoever builds your website, register the <strong>domain, hosting and Google accounts</strong> in your name and with your email. If you change developers later, you keep the website and its Google ranking.</p>
+""" + QUOTE,
+        "faq": [
+            ("How much does a website cost in Ludhiana?",
+             "Market prices in India run from about ₹5,000 to ₹50,000 for a basic website, and more for an online store. Send us your requirement on WhatsApp and we will share a price before we start."),
+            ("Will my website come on the first page of Google?",
+             "A new website is not ranked first automatically. We build it with proper titles, fast pages and a sitemap. Ranking also needs useful content, reviews, links and time."),
+            ("Can I see your work before I pay?",
+             "Yes. The demos on this page are live, so you can open them on your phone."),
+        ],
+    },
+    {
+        "slug": "mobile-app-development-ludhiana",
+        "crumb": "Mobile app development in Ludhiana",
+        "service": "Mobile app development",
+        "area": LUDHIANA,
+        "ask": "Hi LAS Media Ads Agency, I need a mobile app.",
+        "cta": ("Have an app idea?", "Tell us who will use the app and the three most important things it should do. We will share a price before we start."),
+        "eyebrow": "Mobile apps · Ludhiana",
+        "title": "Mobile App Development in Ludhiana | Android & iPhone Apps",
+        "h1": "Mobile app development in Ludhiana",
+        "description": "Android and iPhone apps for bookings, orders, members and staff, made in Ludhiana. Learn what an app needs, what affects the price and how to start.",
+        "lead": "Bookings, orders, members or staff work, in one app on your customer's phone. First, check whether you need an app at all.",
+        "stats": [
+            ("Android", "Google Play", "US$25 one-time account fee to Google"),
+            ("iPhone", "App Store", "Apple charges a yearly account fee"),
+            ("Admin panel", "You control the app", "Update items, orders and users"),
+        ],
+        "body": """
+<h2>Do you need an app or a website?</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>Choose a website if</th><th>Choose an app if</th></tr></thead>
+<tbody>
+<tr><td>Customers buy once or rarely</td><td>Customers come back every week or month</td></tr>
+<tr><td>You want people to find you on Google</td><td>You want to send notifications to existing customers</td></tr>
+<tr><td>You need contact details, photos and prices online</td><td>You need login, bookings, wallet, tracking or offline use</td></tr>
+<tr><td>Your budget is small</td><td>You can also budget for updates after launch</td></tr>
+</tbody></table></div>
+<p>If the left side sounds like you, start with a <a href="/website-development-ludhiana.html">website</a>. You can add an app later.</p>
+
+<h2>Apps that suit local businesses</h2>
+<ul>
+<li><strong>Booking app:</strong> salons, clinics, coaching centres and turfs</li>
+<li><strong>Ordering app:</strong> food, grocery and wholesale orders from regular dealers</li>
+<li><strong>Member app:</strong> gyms, academies and network marketing teams</li>
+<li><strong>Staff app:</strong> attendance, field visits, leads and stock</li>
+</ul>
+
+<h2>How the work goes</h2>
+<ol>
+<li><strong>List the features.</strong> We separate what you need on day one from what can wait.</li>
+<li><strong>Agree on the screens and price.</strong> You see the screens before coding starts.</li>
+<li><strong>Build and test.</strong> You try the app on your own phone.</li>
+<li><strong>Publish.</strong> The app goes to the store under your developer account.</li>
+</ol>
+
+<h2>App prices in the Indian market</h2>
+<p>Published prices vary a lot. One small Indian studio lists <strong>₹1.5 lakh to ₹3.5 lakh</strong> for a basic first version. A GoodFirms guide puts a basic app at <strong>₹9.5 lakh to ₹21.4 lakh</strong>. The gap comes from the number of screens, the team size and whether you need Android, iPhone or both.</p>
+<p>To keep the first version affordable, launch with one main job, such as booking, and add the rest after real customers use it.</p>
+<p class="note">Sources: <a href="https://dev.to/buildbyravirai/mobile-app-development-cost-in-india-2026-real-inr-pricing-by-app-type-stack-and-complexity-1b53" rel="noopener nofollow">studio price list</a> and <a href="https://www.goodfirms.co/blog/app-development-cost-india" rel="noopener nofollow">GoodFirms</a>, checked in December 2026. These are not our prices.</p>
+
+<h2>Plan for the store rules</h2>
+<p>Google asks new <em>personal</em> developer accounts to run a closed test with at least 12 testers for 14 days in a row before the app can go public. Add this time to your launch plan. Your app also needs a privacy policy page.</p>
+<p class="note">Source: <a href="https://support.google.com/googleplay/android-developer/answer/14151465" rel="noopener">Google Play Console Help</a>, checked in December 2026.</p>
+""" + QUOTE,
+        "faq": [
+            ("How much does it cost to make an app in Ludhiana?",
+             "The price depends on the screens, login, payments, admin panel and whether you need Android, iPhone or both. Send us the feature list and we will share a price before we start."),
+            ("How long does it take to put an app on Google Play?",
+             "After the app is ready, Google reviews it. New personal developer accounts must first complete a closed test with at least 12 testers for 14 days."),
+            ("Who owns the app?",
+             "We suggest publishing it from a developer account in your own name, so the app and its reviews stay with you."),
+        ],
+    },
+    {
+        "slug": "google-maps-listing-ludhiana",
+        "crumb": "Google Maps listing in Ludhiana",
+        "service": "Google Business Profile setup and optimisation",
+        "area": LUDHIANA,
+        "ask": "Hi LAS Media Ads Agency, I need help with my Google Maps listing.",
+        "cta": ("Want your shop on Google Maps?", "Send us your business name and area. We will check your listing and tell you what is missing."),
+        "eyebrow": "Google Maps · Ludhiana",
+        "title": "Google Maps Listing in Ludhiana | Business Profile Setup",
+        "h1": "Google Maps listing and Business Profile setup in Ludhiana",
+        "description": "Get your shop or service on Google Maps in Ludhiana. We set up your Business Profile, category, photos and review link, and fix common mistakes.",
+        "lead": "People nearby search on Google Maps before they visit or call. If your business is missing or half-filled, they go to the next one on the list.",
+        "stats": [
+            ("Free", "Google charges nothing", "You pay only for our work"),
+            ("3 factors", "Decide local ranking", "Relevance, distance, prominence"),
+            ("Yours", "The profile is in your name", "You add us as a manager"),
+        ],
+        "body": """
+<h2>Why your business does not show on Maps</h2>
+<ul>
+<li>The profile is not verified, so customers may not see it.</li>
+<li>The main category is wrong or too general.</li>
+<li>Timings, phone number or service area are missing.</li>
+<li>There are few photos and no recent reviews.</li>
+<li>There are two profiles for the same business.</li>
+</ul>
+
+<h2>How Google decides who comes first</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>Factor</th><th>What it means</th><th>What you can do</th></tr></thead>
+<tbody>
+<tr><td>Relevance</td><td>How well the profile matches the search</td><td>Right category, full details, services filled in</td></tr>
+<tr><td>Distance</td><td>How far you are from the person searching</td><td>Keep your address or service area correct</td></tr>
+<tr><td>Prominence</td><td>How well known the business is</td><td>Real reviews, replies, links to your website</td></tr>
+</tbody></table></div>
+<p>Google says you <strong>cannot pay for a better local ranking</strong>. Be careful with anyone who sells a guaranteed first position on Maps.</p>
+<p class="note">Source: <a href="https://support.google.com/business/answer/7091" rel="noopener">Google Business Profile Help</a>, checked in December 2026.</p>
+
+<h2>What we do</h2>
+<ul>
+<li>Create your profile, or fix the one you have</li>
+<li>Choose the correct category and write the description and services</li>
+<li>Add photos, timings, phone, WhatsApp and website link</li>
+<li>Guide you through Google's verification</li>
+<li>Give you a review link and QR code for your counter</li>
+</ul>
+
+<h2>Mistakes that can get a profile suspended</h2>
+<ul>
+<li><strong>Extra words in the name.</strong> Use your real name, not "Sharma Dental Best Dentist in Ludhiana".</li>
+<li><strong>Paid or gifted reviews.</strong> Google does not allow discounts or gifts in return for a review. Simply ask happy customers.</li>
+<li><strong>A false address.</strong> If you visit customers, hide the address and set a service area.</li>
+</ul>
+""" + QUOTE,
+        "faq": [
+            ("Is a Google Maps listing free?",
+             "Yes. Google does not charge for a Business Profile. You pay us only if you want us to set it up or improve it."),
+            ("How do I rank higher on Google Maps in Ludhiana?",
+             "Verify the profile, choose the right category, fill in every detail, add photos and collect genuine reviews. Distance from the searcher also matters, so nobody can promise the first position."),
+            ("Can I be on Google Maps without a shop?",
+             "Yes, if you meet customers in person at their location. You set a service area and hide your address."),
+        ],
+    },
+    {
+        "slug": "social-media-management-ludhiana",
+        "crumb": "Social media management in Ludhiana",
+        "service": "Social media management",
+        "area": LUDHIANA,
+        "ask": "Hi LAS Media Ads Agency, I need help with my social media pages.",
+        "cta": ("Want help with your social media?", "Send us your Instagram or Facebook page link. We will tell you what to fix first."),
+        "eyebrow": "Social media · Ludhiana",
+        "title": "Social Media Management in Ludhiana | Instagram & Facebook",
+        "h1": "Social media management in Ludhiana",
+        "description": "Instagram and Facebook page management in Ludhiana: posters, reels, page setup and paid promotion. See what one page achieved for ₹0.04 per interaction.",
+        "lead": "Posters, reels, page setup and promotion for businesses that do not have time to post. Your page should answer a customer's question before they ask it.",
+        "stats": [
+            ("28,697", "Post interactions", "₹1,170 spent on one client's page"),
+            ("22,488", "Reel ThruPlays", "₹1,170 spent on the same page"),
+            ("830", "WhatsApp chats", "From reel ads for a PVC interiors business"),
+        ],
+        "body": """
+<h2>Posting, promotion or both?</h2>
+<p><strong>Posting</strong> keeps your page alive, so people who check it trust you. <strong>Promotion</strong> brings new people to it. A page with no recent posts wastes ad money, and a good page with no promotion grows slowly.</p>
+<p>We promoted one Gurbani content page and got <strong>28,697 post interactions at ₹0.04 each</strong>. You can read <a href="/blog/gurbani-page-instagram-reach-views-ads.html">the full numbers</a>. Interactions are not sales, so for a shop we would aim at WhatsApp chats instead.</p>
+
+<h2>What we can handle</h2>
+<ul>
+<li>Page setup: name, bio, contact button, address and highlights</li>
+<li>Posters for offers, festivals and new products</li>
+<li>Reel editing from the videos you shoot on your phone</li>
+<li>Paid promotion for views, followers or enquiries</li>
+</ul>
+
+<h2>A simple weekly plan for a local business</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>Post</th><th>Example for a boutique</th><th>Why it helps</th></tr></thead>
+<tbody>
+<tr><td>Your work</td><td>A finished suit on a hanger, with the price</td><td>Shows quality and price range</td></tr>
+<tr><td>Behind the scenes</td><td>Cutting and stitching reel</td><td>Builds trust</td></tr>
+<tr><td>Customer question</td><td>"How many days does stitching take?"</td><td>Saves time on chat</td></tr>
+<tr><td>Offer or new stock</td><td>New festive colours this week</td><td>Gives a reason to visit now</td></tr>
+</tbody></table></div>
+
+<h2>Monthly prices in the Indian market</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>Who</th><th>Per month</th><th>Usually includes</th></tr></thead>
+<tbody>
+<tr><td>Freelancer</td><td>₹15,000 to ₹50,000</td><td>8 to 12 posts, 1 or 2 platforms</td></tr>
+<tr><td>Small agency</td><td>₹30,000 to ₹1,50,000</td><td>12 to 20 posts, basic video, reports</td></tr>
+</tbody></table></div>
+<p class="note">Market prices: <a href="https://upgrowth.in/social-media-management-pricing/" rel="noopener nofollow">upGrowth</a>, checked in December 2026. These are not our prices; ask us for a quotation for your page.</p>
+
+<h2>Fix your page before you post more</h2>
+<ul>
+<li>Does the bio say what you sell and where?</li>
+<li>Does the contact button open WhatsApp?</li>
+<li>Can someone see prices, or at least a starting price?</li>
+<li>Are the last three posts from this month?</li>
+</ul>
+""" + QUOTE,
+        "faq": [
+            ("How much does social media management cost in Ludhiana?",
+             "It depends on how many posters and reels you need each month and whether you want paid promotion. Share your page link and we will send a price before we start."),
+            ("Can you increase my Instagram followers?",
+             "We promote your page to real people through ads. The number of followers is not guaranteed, and we do not sell fake followers."),
+            ("Will I still have control of my page?",
+             "Yes. The page stays in your name. You give us access to work on it and can remove it at any time."),
+        ],
+        "related": ["gurbani-page-instagram-reach-views-ads", "pvc-interior-instagram-reels-ads-case-study", "small-budget-facebook-ads-whatsapp-enquiries"],
     },
 ]

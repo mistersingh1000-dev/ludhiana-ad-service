@@ -74,7 +74,7 @@ def head(title, desc, url, extra_ld, og_type="article"):
 
 FOOT = f"""<footer class="blog-foot"><div class="wrap">
   <div><a href="/">Home</a> · <a href="/blog/">Blog</a> · <a href="/packages.html">Ads Setup &amp; Pricing</a> · <a href="/results.html">Campaign Results</a> · <a href="/terms.html">Terms &amp; Conditions</a> · <a href="/refund-policy.html">Refund Policy</a> · <a href="/privacy-policy.html">Privacy Policy</a></div>
-  <div><a href="/facebook-ads-agency-ludhiana.html">Facebook Ads in Ludhiana</a> · <a href="/facebook-ads-cost-india.html">Facebook Ads Cost</a> · <a href="/click-to-whatsapp-ads.html">WhatsApp Ads</a> · <a href="/facebook-ads-for-insurance-agents.html">Ads for Insurance Agents</a></div>
+  <div><a href="/facebook-ads-agency-ludhiana.html">Facebook Ads in Ludhiana</a> · <a href="/google-ads-agency-ludhiana.html">Google Ads</a> · <a href="/youtube-ads-agency-ludhiana.html">YouTube Ads</a> · <a href="/google-maps-listing-ludhiana.html">Google Maps Listing</a> · <a href="/website-development-ludhiana.html">Website Development</a> · <a href="/mobile-app-development-ludhiana.html">Mobile Apps</a> · <a href="/social-media-management-ludhiana.html">Social Media Management</a> · <a href="/facebook-ads-cost-india.html">Facebook Ads Cost</a> · <a href="/click-to-whatsapp-ads.html">WhatsApp Ads</a> · <a href="/facebook-ads-for-insurance-agents.html">Ads for Insurance Agents</a></div>
   <div>Facebook &amp; Instagram ads for businesses across India, from Ludhiana, Punjab · © 2026 LAS Media Ads Agency · <a href="{WA}">WhatsApp</a></div>
 </div></footer>
 </body>
@@ -82,11 +82,14 @@ FOOT = f"""<footer class="blog-foot"><div class="wrap">
 """
 
 
-def cta():
+def cta(heading="Want results like this for your business?",
+        text="We set up and manage Facebook & Instagram ads for businesses across India. Ad setup is ₹1,000 one time, and you pay your ad budget directly to Meta.",
+        link=WA, pricing=True):
+    ghost = '<a class="btn-ghost" href="/packages.html">See ads setup &amp; pricing</a>' if pricing else ""
     return f"""<div class="cta-box">
-  <h2>Want results like this for your business?</h2>
-  <p>We set up and manage Facebook &amp; Instagram ads for businesses across India. Ad setup is ₹1,000 one time, and you pay your ad budget directly to Meta.</p>
-  <a class="btn-wa" href="{WA}">{WA_ICON} Contact us on WhatsApp</a><a class="btn-ghost" href="/packages.html">See ads setup &amp; pricing</a>
+  <h2>{e(heading)}</h2>
+  <p>{e(text)}</p>
+  <a class="btn-wa" href="{link}">{WA_ICON} Contact us on WhatsApp</a>{ghost}
 </div>"""
 
 

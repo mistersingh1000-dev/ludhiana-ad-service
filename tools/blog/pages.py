@@ -282,8 +282,8 @@ PAGES = [
 LUDHIANA = {"@type": "City", "name": "Ludhiana"}
 
 QUOTE = """
-<h2>What it costs</h2>
-<p>The price depends on the work, so we share a written price on WhatsApp before we start. Tell us what you need and your budget, and we will say what is possible within it.</p>
+<h2>Get a quotation</h2>
+<p>We work with businesses in <strong>Ludhiana, across Punjab and all over India</strong>. Message us on WhatsApp with what you need, your area and your budget. We will send you the details and a price before any work starts.</p>
 """
 
 PAGES += [
@@ -438,6 +438,27 @@ PAGES += [
 <li><strong>Online store:</strong> product pages, cart, payments and orders.</li>
 </ul>
 
+<h2>What a website does for a local business</h2>
+<ul>
+<li><strong>Answers questions at any hour.</strong> Price range, timing, location and photos are there when your shop is closed.</li>
+<li><strong>Brings people from Google.</strong> A page about one service in one city can show up when someone searches for it.</li>
+<li><strong>Builds trust.</strong> New customers often check a business online before they call.</li>
+<li><strong>Makes ads work harder.</strong> A click lands on a page about your offer, with a WhatsApp button.</li>
+</ul>
+
+<h2>Website prices in the Indian market</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>Type</th><th>Typical market price</th></tr></thead>
+<tbody>
+<tr><td>Basic website, 1 to 5 pages</td><td>₹5,000 to ₹50,000</td></tr>
+<tr><td>Small business website, 5 to 15 pages</td><td>₹10,000 to ₹80,000</td></tr>
+<tr><td>Online store by a freelancer</td><td>₹25,000 to ₹1,00,000</td></tr>
+<tr><td>Online store by an agency</td><td>₹1,50,000 to ₹4,00,000 or more</td></tr>
+<tr><td>Domain renewal, per year</td><td>₹500 to ₹1,500</td></tr>
+<tr><td>Shared hosting, per year</td><td>₹2,000 to ₹5,000</td></tr>
+</tbody></table></div>
+<p class="note">Market prices: <a href="https://www.hostinger.com/in/tutorials/website-cost" rel="noopener nofollow">Hostinger India</a>, checked in December 2026. These are not our prices; ask us for a quotation for your project.</p>
+
 <h2>What decides the price</h2>
 <ul>
 <li>Number of pages and products</li>
@@ -451,7 +472,7 @@ PAGES += [
 """ + QUOTE,
         "faq": [
             ("How much does a website cost in Ludhiana?",
-             "It depends on the number of pages and features. A one-page website costs much less than an online store. Send us your requirement on WhatsApp and we will share a price before we start."),
+             "Market prices in India run from about ₹5,000 to ₹50,000 for a basic website, and more for an online store. Send us your requirement on WhatsApp and we will share a price before we start."),
             ("Will my website come on the first page of Google?",
              "A new website is not ranked first automatically. We build it with proper titles, fast pages and a sitemap. Ranking also needs useful content, reviews, links and time."),
             ("Can I see your work before I pay?",
@@ -503,6 +524,11 @@ PAGES += [
 <li><strong>Publish.</strong> The app goes to the store under your developer account.</li>
 </ol>
 
+<h2>App prices in the Indian market</h2>
+<p>Published prices vary a lot. One small Indian studio lists <strong>₹1.5 lakh to ₹3.5 lakh</strong> for a basic first version. A GoodFirms guide puts a basic app at <strong>₹9.5 lakh to ₹21.4 lakh</strong>. The gap comes from the number of screens, the team size and whether you need Android, iPhone or both.</p>
+<p>To keep the first version affordable, launch with one main job, such as booking, and add the rest after real customers use it.</p>
+<p class="note">Sources: <a href="https://dev.to/buildbyravirai/mobile-app-development-cost-in-india-2026-real-inr-pricing-by-app-type-stack-and-complexity-1b53" rel="noopener nofollow">studio price list</a> and <a href="https://www.goodfirms.co/blog/app-development-cost-india" rel="noopener nofollow">GoodFirms</a>, checked in December 2026. These are not our prices.</p>
+
 <h2>Plan for the store rules</h2>
 <p>Google asks new <em>personal</em> developer accounts to run a closed test with at least 12 testers for 14 days in a row before the app can go public. Add this time to your launch plan. Your app also needs a privacy policy page.</p>
 <p class="note">Source: <a href="https://support.google.com/googleplay/android-developer/answer/14151465" rel="noopener">Google Play Console Help</a>, checked in December 2026.</p>
@@ -514,6 +540,69 @@ PAGES += [
              "After the app is ready, Google reviews it. New personal developer accounts must first complete a closed test with at least 12 testers for 14 days."),
             ("Who owns the app?",
              "We suggest publishing it from a developer account in your own name, so the app and its reviews stay with you."),
+        ],
+    },
+    {
+        "slug": "google-maps-listing-ludhiana",
+        "crumb": "Google Maps listing in Ludhiana",
+        "service": "Google Business Profile setup and optimisation",
+        "area": LUDHIANA,
+        "ask": "Hi LAS Media Ads Agency, I need help with my Google Maps listing.",
+        "cta": ("Want your shop on Google Maps?", "Send us your business name and area. We will check your listing and tell you what is missing."),
+        "eyebrow": "Google Maps · Ludhiana",
+        "title": "Google Maps Listing in Ludhiana | Business Profile Setup",
+        "h1": "Google Maps listing and Business Profile setup in Ludhiana",
+        "description": "Get your shop or service on Google Maps in Ludhiana. We set up your Business Profile, category, photos and review link, and fix common mistakes.",
+        "lead": "People nearby search on Google Maps before they visit or call. If your business is missing or half-filled, they go to the next one on the list.",
+        "stats": [
+            ("Free", "Google charges nothing", "You pay only for our work"),
+            ("3 factors", "Decide local ranking", "Relevance, distance, prominence"),
+            ("Yours", "The profile is in your name", "You add us as a manager"),
+        ],
+        "body": """
+<h2>Why your business does not show on Maps</h2>
+<ul>
+<li>The profile is not verified, so customers may not see it.</li>
+<li>The main category is wrong or too general.</li>
+<li>Timings, phone number or service area are missing.</li>
+<li>There are few photos and no recent reviews.</li>
+<li>There are two profiles for the same business.</li>
+</ul>
+
+<h2>How Google decides who comes first</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>Factor</th><th>What it means</th><th>What you can do</th></tr></thead>
+<tbody>
+<tr><td>Relevance</td><td>How well the profile matches the search</td><td>Right category, full details, services filled in</td></tr>
+<tr><td>Distance</td><td>How far you are from the person searching</td><td>Keep your address or service area correct</td></tr>
+<tr><td>Prominence</td><td>How well known the business is</td><td>Real reviews, replies, links to your website</td></tr>
+</tbody></table></div>
+<p>Google says you <strong>cannot pay for a better local ranking</strong>. Be careful with anyone who sells a guaranteed first position on Maps.</p>
+<p class="note">Source: <a href="https://support.google.com/business/answer/7091" rel="noopener">Google Business Profile Help</a>, checked in December 2026.</p>
+
+<h2>What we do</h2>
+<ul>
+<li>Create your profile, or fix the one you have</li>
+<li>Choose the correct category and write the description and services</li>
+<li>Add photos, timings, phone, WhatsApp and website link</li>
+<li>Guide you through Google's verification</li>
+<li>Give you a review link and QR code for your counter</li>
+</ul>
+
+<h2>Mistakes that can get a profile suspended</h2>
+<ul>
+<li><strong>Extra words in the name.</strong> Use your real name, not "Sharma Dental Best Dentist in Ludhiana".</li>
+<li><strong>Paid or gifted reviews.</strong> Google does not allow discounts or gifts in return for a review. Simply ask happy customers.</li>
+<li><strong>A false address.</strong> If you visit customers, hide the address and set a service area.</li>
+</ul>
+""" + QUOTE,
+        "faq": [
+            ("Is a Google Maps listing free?",
+             "Yes. Google does not charge for a Business Profile. You pay us only if you want us to set it up or improve it."),
+            ("How do I rank higher on Google Maps in Ludhiana?",
+             "Verify the profile, choose the right category, fill in every detail, add photos and collect genuine reviews. Distance from the searcher also matters, so nobody can promise the first position."),
+            ("Can I be on Google Maps without a shop?",
+             "Yes, if you meet customers in person at their location. You set a service area and hide your address."),
         ],
     },
     {
@@ -555,6 +644,15 @@ PAGES += [
 <tr><td>Customer question</td><td>"How many days does stitching take?"</td><td>Saves time on chat</td></tr>
 <tr><td>Offer or new stock</td><td>New festive colours this week</td><td>Gives a reason to visit now</td></tr>
 </tbody></table></div>
+
+<h2>Monthly prices in the Indian market</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>Who</th><th>Per month</th><th>Usually includes</th></tr></thead>
+<tbody>
+<tr><td>Freelancer</td><td>₹15,000 to ₹50,000</td><td>8 to 12 posts, 1 or 2 platforms</td></tr>
+<tr><td>Small agency</td><td>₹30,000 to ₹1,50,000</td><td>12 to 20 posts, basic video, reports</td></tr>
+</tbody></table></div>
+<p class="note">Market prices: <a href="https://upgrowth.in/social-media-management-pricing/" rel="noopener nofollow">upGrowth</a>, checked in December 2026. These are not our prices; ask us for a quotation for your page.</p>
 
 <h2>Fix your page before you post more</h2>
 <ul>
